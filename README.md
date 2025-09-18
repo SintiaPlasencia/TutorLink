@@ -17,7 +17,7 @@
 | Student Name  |   School Email   | GitHub Username |
 | :-----------: | :--------------: | :-------------: |
 | Kirill Pavlov | kpavlov@sfsu.edu |    kirillpav    |
-|    member2    |                  |                 |
+|Sintia Plasencia| splasenciadiaz@sfsu.edu| SintiaPlasencia|
 |    member3    |                  |                 |
 |    member4    |                  |                 |
 |    member5    |                  |                 |
