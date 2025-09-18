@@ -18,7 +18,7 @@
 | :-----------: | :--------------: | :-------------: |
 | Kirill Pavlov | kpavlov@sfsu.edu |    kirillpav    |
 |Sintia Plasencia| splasenciadiaz@sfsu.edu| SintiaPlasencia|
-|    member3    |                  |                 |
+|  Joshua Juan  | jjuan5@sfsu.edu  |   jjuan-SFSU    |
 |    member4    |                  |                 |
 |    member5    |                  |                 |
 |    member6    |                  |                 |
