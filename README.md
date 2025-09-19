@@ -20,7 +20,7 @@
 | Sintia Plasencia | splasenciadiaz@sfsu.edu | SintiaPlasencia |
 |   Joshua Juan    |     jjuan5@sfsu.edu     |   jjuan-SFSU    |
 |  Nathan Johnson  |   njohnson@sfsu.edu     |   Natty-2027    |
-|     member5      |                         |                 |
+| Momina Rezai     |   mrezai@sfsu.edu       |    Mominarez    |
 |     member6      |                         |                 |
 
 ## NO code needs to be stored in the root of your repository. You may rename the application folder if you like to your team's application name. But all source code related to your team's application should be stored inside the application folder.
