@@ -10,29 +10,31 @@ export const teamMembers = [
     linkedin: "www.linkedin.com/in/",
     github: "https://github.com/student1",
     detailedBio:
-"Nathan Johnson is a computer science student at San Francisco State University with a passion for problem-solving, software development, and innovative technology solutions. His journey into computer science began with a deep curiosity about how technology works, which evolved into a drive to design and build efficient, user-friendly applications.
+`Nathan Johnson is a computer science student at San Francisco State University with a passion for problem-solving, software development, and innovative technology solutions. His journey into computer science began with a deep curiosity about how technology works, which evolved into a drive to design and build efficient, user-friendly applications.
 Nathan has worked on a variety of projects that showcase his versatility and technical skill set. His experience includes building Java-based applications, such as a real-time chat client and game development projects like a Tank Game and a Galaga-inspired arcade game. He has also developed full-stack web applications using React, Tailwind CSS, and AWS for cloud deployment, while leveraging GitHub for version control and collaborative development.
 Known for his hands-on approach and attention to detail, Nathan thrives on tackling complex problems and transforming ideas into practical, functional solutions. His technical interests span software engineering, cloud computing, and cybersecurity, with a focus on creating technology that addresses real-world needs.
 Beyond his technical expertise, Nathan brings resilience, adaptability, and a strong work ethic to every challenge. His goal is to use his skills to develop scalable systems and meaningful tools that make a lasting impact on both individuals and communities.
- This section provides visitors with a deeper understanding of the team member's expertise and personality.",
+ This section provides visitors with a deeper understanding of the team member's expertise and personality.`,
     skills: ["Leadership", "Project Management"],
     education: "Criminal Justice and Computer Science",
     interests: ["Law ", "App Building", "Games"],
   },
   {
     id: 2,
-    name: "Student Name 2",
-    title: "Title here",
+    name: "Sintia Plasencia ",
+    title: "Backend Developer",
     image: "/placeholder-2.jpg", // Replace with actual image path
-    bio: "Your bio here",
-    email: "student2@example.com",
-    linkedin: "https://linkedin.com/in/student2",
-    github: "https://github.com/student2",
+    bio: "Backend-focused developer passionate about compilers, data structures, and scalable systems.",
+    email: "splasenciadiaz@sfsu.edu",
+    linkedin: "www.linkedin.com/in/sintia-plasencia-453a718b/",
+    github: "https://github.com/sintiaplasencia",
     detailedBio:
-      "Another detailed biography section for the second team member. This space can be used to highlight unique experiences, projects worked on, career goals, and what makes this person special. Students should personalize this content to reflect their individual journey and aspirations.",
-    skills: ["skill 1", "skill 2"],
+      `I am a senior Computer Science student at San Francisco State University with a strong focus on backend development and system design. My work spans compiler construction, interpreter design, data structures, and building robust server-side applications. I have implemented components like parsers, constrainers, and bytecode generators in Java, and I enjoy solving complex problems that require both logic and efficiency.
+Beyond backend systems, I build interactive tools and web apps using JavaScript, Next.js, and React. I have also developed 2D games, JavaFX applications, and GUI tools. My background as a Family Counselor strengthens my teamwork, problem-solving, and communication skills, making me an effective collaborator on diverse projects.
+I’m motivated to grow as a software developer and contribute to building scalable, impactful technology that helps communities and organizations succeed.`,
+    skills: ["Teamwork", "Problem-Solving"],
     education: "Computer Science Student at SFSU",
-    interests: ["interest 1", "interest 2", "interest 3"],
+    interests: ["Softeware Dev", "Boxing", "Game Development"],
   },
   {
     id: 3,
@@ -56,7 +58,7 @@ Beyond his technical expertise, Nathan brings resilience, adaptability, and a st
     image: "/placeholder-4.jpg", // Replace with actual image path
     bio: "Versatile developer comfortable with both frontend and backend.",
     email: "student4@example.com",
-    linkedin: "https://linkedin.com/in/student4",
+    linkedin: "https://www.linkedin.com/in/sintia-plasencia-453a718b/",
     github: "https://github.com/student4",
     detailedBio:
       "Fourth team member's comprehensive background information. This section should be used to showcase the breadth of skills, any internship experiences, academic projects, and personal interests that make this individual a valuable team member. Students can also include their vision for the project and future goals.",
