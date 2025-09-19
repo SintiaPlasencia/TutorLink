@@ -2,18 +2,22 @@
 export const teamMembers = [
   {
     id: 1,
-    name: "Student Name 1",
-    title: "Title here",
+    name: "Nathan Johnson",
+    title: "Team Lead",
     image: "/placeholder-1.jpg", // Replace with actual image path
-    bio: "Your bio here",
-    email: "student1@example.com",
-    linkedin: "https://linkedin.com/in/student1",
+    bio: "Pre-Law Student and Computer Science",
+    email: "njohnson@sfsu.edu",
+    linkedin: "www.linkedin.com/in/",
     github: "https://github.com/student1",
     detailedBio:
-      "This is a more detailed biography that will be shown when the 'Read More' button is clicked. Include educational background, skills, interests, and any relevant experience here. This section provides visitors with a deeper understanding of the team member's expertise and personality.",
-    skills: ["skill 1", "skill 2"],
-    education: "Computer Science Student at SFSU",
-    interests: ["interest 1", "interest 2", "interest 3"],
+"Nathan Johnson is a computer science student at San Francisco State University with a passion for problem-solving, software development, and innovative technology solutions. His journey into computer science began with a deep curiosity about how technology works, which evolved into a drive to design and build efficient, user-friendly applications.
+Nathan has worked on a variety of projects that showcase his versatility and technical skill set. His experience includes building Java-based applications, such as a real-time chat client and game development projects like a Tank Game and a Galaga-inspired arcade game. He has also developed full-stack web applications using React, Tailwind CSS, and AWS for cloud deployment, while leveraging GitHub for version control and collaborative development.
+Known for his hands-on approach and attention to detail, Nathan thrives on tackling complex problems and transforming ideas into practical, functional solutions. His technical interests span software engineering, cloud computing, and cybersecurity, with a focus on creating technology that addresses real-world needs.
+Beyond his technical expertise, Nathan brings resilience, adaptability, and a strong work ethic to every challenge. His goal is to use his skills to develop scalable systems and meaningful tools that make a lasting impact on both individuals and communities.
+ This section provides visitors with a deeper understanding of the team member's expertise and personality.",
+    skills: ["Leadership", "Project Management"],
+    education: "Criminal Justice and Computer Science",
+    interests: ["Law ", "App Building", "Games"],
   },
   {
     id: 2,
