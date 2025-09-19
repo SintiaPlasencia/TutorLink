@@ -19,7 +19,7 @@
 |  Kirill Pavlov   |    kpavlov@sfsu.edu     |    kirillpav    |
 | Sintia Plasencia | splasenciadiaz@sfsu.edu | SintiaPlasencia |
 |   Joshua Juan    |     jjuan5@sfsu.edu     |   jjuan-SFSU    |
-|     member4      |                         |                 |
+|  Nathan Johnson  |   njohnson@sfsu.edu     |   Natty-2027    |
 |     member5      |                         |                 |
 |     member6      |                         |                 |
 
