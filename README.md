@@ -14,13 +14,13 @@
 
 1. Fill out the table below
 
-| Student Name  |   School Email   | GitHub Username |
-| :-----------: | :--------------: | :-------------: |
-| Kirill Pavlov | kpavlov@sfsu.edu |    kirillpav    |
-|Sintia Plasencia| splasenciadiaz@sfsu.edu| SintiaPlasencia|
-|  Joshua Juan  | jjuan5@sfsu.edu  |   jjuan-SFSU    |
-|    member4    |                  |                 |
-|    member5    |                  |                 |
-|    member6    |                  |                 |
+|   Student Name   |      School Email       | GitHub Username |
+| :--------------: | :---------------------: | :-------------: |
+|  Kirill Pavlov   |    kpavlov@sfsu.edu     |    kirillpav    |
+| Sintia Plasencia | splasenciadiaz@sfsu.edu | SintiaPlasencia |
+|   Joshua Juan    |     jjuan5@sfsu.edu     |   jjuan-SFSU    |
+|     member4      |                         |                 |
+|     member5      |                         |                 |
+|     member6      |                         |                 |
 
 ## NO code needs to be stored in the root of your repository. You may rename the application folder if you like to your team's application name. But all source code related to your team's application should be stored inside the application folder.

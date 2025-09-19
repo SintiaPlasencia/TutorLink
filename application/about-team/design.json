@@ -1,0 +1,201 @@
+{
+  "design_system": {
+    "name": "Student project",
+    "style_category": "Corporate Professional, minimal",
+    "industry": "Software engineering, education",
+
+    "color_palette": {
+      "primary": {
+        "orange": "#FF6B35",
+        "description": "Warm construction orange for CTAs and brand accents"
+      },
+      "neutral": {
+        "dark_charcoal": "#2C2C2C",
+        "medium_gray": "#666666",
+        "light_gray": "#F5F5F5",
+        "white": "#FFFFFF"
+      },
+      "accent": {
+        "professional_blue": "#4A90E2",
+        "success_green": "#28A745"
+      }
+    },
+
+    "typography": {
+      "font_family": "Modern Sans-serif (Inter, Poppins, or similar)",
+      "hierarchy": {
+        "display_heading": {
+          "size": "clamp(32px, 4vw, 48px)",
+          "weight": "700",
+          "line_height": "1.2"
+        },
+        "section_heading": {
+          "size": "clamp(24px, 3vw, 32px)",
+          "weight": "600",
+          "line_height": "1.3"
+        },
+        "body_text": {
+          "size": "16px",
+          "weight": "400",
+          "line_height": "1.6"
+        },
+        "caption": {
+          "size": "14px",
+          "weight": "400",
+          "line_height": "1.5"
+        }
+      }
+    },
+
+    "layout_system": {
+      "container": {
+        "max_width": "1200px",
+        "padding": "0 24px",
+        "margin": "0 auto"
+      },
+      "spacing": {
+        "xs": "8px",
+        "sm": "16px",
+        "md": "24px",
+        "lg": "48px",
+        "xl": "64px",
+        "xxl": "96px"
+      },
+      "grid": {
+        "columns": 12,
+        "gap": "24px",
+        "breakpoints": {
+          "mobile": "320px",
+          "tablet": "768px",
+          "desktop": "1024px",
+          "large": "1200px"
+        }
+      }
+    },
+
+    "component_patterns": {
+      "hero_section": {
+        "structure": "Large heading + subtext + CTA button",
+        "background": "Clean with subtle texture or solid color",
+        "text_alignment": "Center",
+        "padding": "96px 0"
+      },
+
+      "team_showcase": {
+        "layout": "3-column grid on desktop",
+        "card_style": {
+          "image": "Professional headshots with consistent styling",
+          "content": "Name, title, social links",
+          "background": "White cards with subtle shadow",
+          "border_radius": "8px"
+        }
+      },
+
+      "stats_section": {
+        "layout": "Multi-column statistics display",
+        "style": {
+          "numbers": "Large, bold typography",
+          "labels": "Descriptive text below numbers",
+          "background": "Light gray section"
+        }
+      },
+
+      "contact_form": {
+        "layout": "Single column form with clear labels",
+        "styling": {
+          "inputs": "Clean borders, adequate padding",
+          "submit_button": "Primary orange color",
+          "validation": "Inline validation messages"
+        }
+      },
+
+      "image_gallery": {
+        "layout": "Mixed grid with varying image sizes",
+        "style": "Clean, minimal with consistent spacing",
+        "hover_effects": "Subtle overlay or scale transforms"
+      }
+    },
+
+    "ui_components": {
+      "buttons": {
+        "primary": {
+          "background": "#FF6B35",
+          "color": "#FFFFFF",
+          "border_radius": "24px",
+          "padding": "12px 32px",
+          "font_weight": "600",
+          "hover_effect": "Darker shade + slight scale"
+        },
+        "secondary": {
+          "background": "transparent",
+          "color": "#2C2C2C",
+          "border": "2px solid #2C2C2C",
+          "border_radius": "24px",
+          "padding": "12px 32px"
+        }
+      },
+
+      "cards": {
+        "style": "Clean white background",
+        "shadow": "0 4px 16px rgba(0,0,0,0.1)",
+        "border_radius": "12px",
+        "padding": "24px",
+        "hover_effect": "Subtle lift with increased shadow"
+      },
+
+      "navigation": {
+        "style": "Clean horizontal nav",
+        "logo_position": "Left",
+        "menu_alignment": "Right",
+        "mobile": "Hamburger menu",
+        "sticky": "Yes, with background blur/opacity"
+      },
+
+      "social_icons": {
+        "style": "Outline icons",
+        "size": "24px",
+        "spacing": "16px between icons",
+        "hover_effect": "Fill with brand color"
+      }
+    },
+
+    "design_principles": {
+      "visual_hierarchy": "Clear distinction between sections using typography scale and spacing",
+      "whitespace": "Generous use of white space for clean, professional appearance",
+      "consistency": "Consistent spacing, typography, and color usage throughout",
+      "accessibility": "High contrast ratios and readable font sizes",
+      "mobile_first": "Responsive design with mobile-optimized layouts",
+      "professional_tone": "Clean, minimal design that conveys expertise and trustworthiness"
+    },
+
+    "section_patterns": {
+      "alternating_backgrounds": "Alternate between white and light gray sections",
+      "section_padding": "Large vertical padding (64px+) for breathing room",
+      "content_width": "Constrained to readable widths with generous margins",
+      "visual_breaks": "Clear section divisions with background color changes"
+    },
+
+    "responsive_behavior": {
+      "mobile": {
+        "grid_collapse": "Multi-column layouts become single column",
+        "font_scaling": "Fluid typography scaling",
+        "spacing_reduction": "Reduced padding/margins on mobile",
+        "touch_targets": "Minimum 44px touch targets"
+      },
+      "tablet": {
+        "grid_adaptation": "2-column layouts where appropriate",
+        "navigation": "Condensed but still horizontal"
+      },
+      "desktop": {
+        "full_layout": "Complete multi-column layouts",
+        "hover_states": "Rich interactive hover effects"
+      }
+    },
+
+    "content_structure": {
+      "page_sections": ["Team/People"],
+      "section_order": "Logical flow from introduction to action",
+      "content_density": "Balanced - not too sparse, not overcrowded"
+    }
+  }
+}
