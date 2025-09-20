@@ -29,9 +29,10 @@ Beyond his technical expertise, Nathan brings resilience, adaptability, and a st
     linkedin: "www.linkedin.com/in/sintia-plasencia-453a718b/",
     github: "https://github.com/sintiaplasencia",
     detailedBio:
-      `I am a senior Computer Science student at San Francisco State University with a strong focus on backend development and system design. My work spans compiler construction, interpreter design, data structures, and building robust server-side applications. I have implemented components like parsers, constrainers, and bytecode generators in Java, and I enjoy solving complex problems that require both logic and efficiency.
-Beyond backend systems, I build interactive tools and web apps using JavaScript, Next.js, and React. I have also developed 2D games, JavaFX applications, and GUI tools. My background as a Family Counselor strengthens my teamwork, problem-solving, and communication skills, making me an effective collaborator on diverse projects.
-I’m motivated to grow as a software developer and contribute to building scalable, impactful technology that helps communities and organizations succeed.`,
+      `Sintia Plasencia is a senior Computer Science student at San Francisco State University with a passion for backend development, system design, and building reliable applications. Her journey into computer science began with a drive to understand how technology works beneath the surface, which grew into a commitment to designing efficient and scalable systems.
+Sintia has gained experience across a variety of projects that highlight her technical versatility and problem-solving mindset. She has implemented core components of compiler design in Java—including parsers, constrainers, and bytecode generators—and developed interpreters that showcase her ability to handle complex backend logic. She has also built interactive JavaFX applications, GUI tools, and web applications using JavaScript, Next.js, and React.
+Known for her collaborative nature and attention to detail, Sintia thrives on solving intricate challenges and ensuring systems run smoothly. Her technical interests span compiler construction, data structures and algorithms, and backend systems, with a growing focus on building software that balances efficiency and usability.
+Beyond her technical expertise, Sintia draws on her background as a Family Counselor, bringing resilience, adaptability, and strong communication skills to every project. Her goal is to keep growing as a backend developer and contribute to software solutions that have meaningful, real-world impact.`,
     skills: ["Teamwork", "Problem-Solving"],
     education: "Computer Science Student at SFSU",
     interests: ["Softeware Dev", "Boxing", "Game Development"],
