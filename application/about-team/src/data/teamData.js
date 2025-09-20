@@ -69,18 +69,21 @@ Beyond her technical expertise, Sintia draws on her background as a Family Couns
   },
   {
     id: 5,
-    name: "Student Name 5",
-    title: "Title here",
+    name: "Momina Rezai",
+    title: "Front and Backend Developer",
     image: "/placeholder-5.jpg", // Replace with actual image path
-    bio: "Specializing in deployment and infrastructure management.",
-    email: "student5@example.com",
-    linkedin: "https://linkedin.com/in/student5",
-    github: "https://github.com/student5",
+    bio: "Versatile developer comfortable with both frontend and backend.",
+    email: "Mominarezai0@gmail.com",
+    linkedin: "https://www.linkedin.com/in/momina-r-24468534b/",
+    github: "https://github.com/Mominarez",
     detailedBio:
-      "Fifth team member's detailed profile information. Use this space to elaborate on technical expertise, problem-solving approaches, collaboration style, and what drives passion for technology. Include any relevant coursework, certifications, or self-directed learning that demonstrates commitment to growth.",
-    skills: ["skill 1", "skill 2"],
+      `Momina Rezai is a senior Computer Science student at San Francisco State University with a strong passion for frontend development, design, and creating intuitive user experiences. Her interest lies in blending technical skills with creativity to deliver interfaces that are both functional and visually engaging.
+Outside of her frontend focus, Momina has a big interest in IT and hardware, exploring how technology works at a deeper level during her free time. This dual curiosity allows her to approach problems from multiple angles—whether it's optimizing user-facing components or understanding the infrastructure that supports them.
+Momina thrives in collaborative environments, valuing teamwork, communication, and shared problem-solving as key drivers of successful projects. She enjoys learning from others while contributing her own design-oriented mindset and technical skills. 
+Her ultimate goal is to continue growing as a frontend developer, honing her eye for design, and expanding her technical knowledge to bridge creativity and functionality in impactful ways.`,
+    skills: ["Collaboration", "Problem-Solving"],
     education: "Computer Science Student at SFSU",
-    interests: ["interest 1", "interest 2", "interest 3"],
+    interests: ["Frontend Development", "Design", "IT & Hardware"],
   },
   {
     id: 6,
