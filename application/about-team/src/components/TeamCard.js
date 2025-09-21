@@ -20,12 +20,6 @@ export default function TeamCard({ member }) {
             alt={member.name}
             fill
             className="object-cover"
-            onError={(e) => {
-              // Fallback to a placeholder if image fails to load
-              e.target.src = `https://ui-avatars.com/api/?name=${encodeURIComponent(
-                member.name
-              )}&size=128&background=FF6B35&color=fff&bold=true`;
-            }}
           />
         </div>
       </div>

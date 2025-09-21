@@ -4,7 +4,7 @@ export const teamMembers = [
     id: 1,
     name: "Nathan Johnson",
     title: "Team Lead",
-    image: "/placeholder-1.jpg", // Replace with actual image path
+    image: "/public/team-photos/nathan.jpeg", // Replace with actual image path
     bio: "Pre-Law Student and Computer Science",
     email: "njohnson@sfsu.edu",
     linkedin: "www.linkedin.com/in/",
@@ -23,7 +23,7 @@ Beyond his technical expertise, Nathan brings resilience, adaptability, and a st
     id: 2,
     name: "Sintia Plasencia ",
     title: "Backend Developer",
-    image: "/placeholder-2.jpg", // Replace with actual image path
+    image: "/public/team-photos/sintia.jpeg", // Replace with actual image path
     bio: "Backend-focused developer passionate about compilers, data structures, and scalable systems.",
     email: "splasenciadiaz@sfsu.edu",
     linkedin: "www.linkedin.com/in/sintia-plasencia-453a718b/",
@@ -41,7 +41,7 @@ Beyond her technical expertise, Sintia draws on her background as a Family Couns
     id: 3,
     name: "Joshua Juan",
     title: "GitHub Master",
-    image: "/placeholder-3.jpg", // Replace with actual image path
+    image: "/public/team-photos/josh.jpg", // Replace with actual image path
     bio: "Github-oriented developer with interests in logistics, programming, and anything computer science.",
     email: "jjuan5@sfsu.com",
     linkedin: "https://www.linkedin.com/in/joshuajuan",
@@ -57,24 +57,24 @@ Beyond her technical expertise, Sintia draws on her background as a Family Couns
   },
   {
     id: 4,
-    name: "Student Name 4",
-    title: "Title here",
-    image: "/placeholder-4.jpg", // Replace with actual image path
-    bio: "Versatile developer comfortable with both frontend and backend.",
-    email: "student4@example.com",
-    linkedin: "https://www.linkedin.com/in/sintia-plasencia-453a718b/",
-    github: "https://github.com/student4",
+    name: "Kirill Pavlov",
+    title: "Software Engineer",
+    image: "/public/team-photos/kirill.jpeg", // Replace with actual image path
+    bio: "Fullstack engineer specializing in web applications",
+    email: "kpavlov@sfsu.edu",
+    linkedin: "https://www.linkedin.com/in/kirillpavlov2020/",
+    github: "https://github.com/kirillpav",
     detailedBio:
-      "Fourth team member's comprehensive background information. This section should be used to showcase the breadth of skills, any internship experiences, academic projects, and personal interests that make this individual a valuable team member. Students can also include their vision for the project and future goals.",
-    skills: ["skill 1", "skill 2"],
+      "Kirill Pavlov is a curious, systems-minded software builder who enjoys turning messy ideas into reliable, human-friendly products. With a foundation in computer science and a hands-on approach to learning, he works across the stack—from crafting clean interfaces and APIs to shaping data models and deployment pipelines. Kirill gravitates toward projects where thoughtful design, clear communication, and pragmatic engineering come together to solve real problems.",
+    skills: ["React", "Typescript", ".NET", "SQL"],
     education: "Computer Science Student at SFSU",
-    interests: ["interest 1", "interest 2", "interest 3"],
+    interests: ["Engineering", "Fitness", "Reading"],
   },
   {
     id: 5,
     name: "Momina Rezai",
     title: "Front and Backend Developer",
-    image: "/placeholder-5.jpg", // Replace with actual image path
+    image: "/public/team-photos/momina.jpg", // Replace with actual image path
     bio: "Versatile developer comfortable with both frontend and backend.",
     email: "Mominarezai0@gmail.com",
     linkedin: "https://www.linkedin.com/in/momina-r-24468534b/",
@@ -87,20 +87,5 @@ Her ultimate goal is to continue growing as a frontend developer, honing her eye
     skills: ["Collaboration", "Problem-Solving"],
     education: "Computer Science Student at SFSU",
     interests: ["Frontend Development", "Design", "IT & Hardware"],
-  },
-  {
-    id: 6,
-    name: "Student Name 6",
-    title: "Title here",
-    image: "/placeholder-6.jpg", // Replace with actual image path
-    bio: "Passionate about extracting insights from data.",
-    email: "student6@example.com",
-    linkedin: "https://linkedin.com/in/student6",
-    github: "https://github.com/student6",
-    detailedBio:
-      "Sixth team member's expanded biography section. This is the perfect place to discuss analytical thinking, research experience, data projects, and how data science skills contribute to the team's success. Students should personalize this to reflect their unique perspective and contributions.",
-    skills: ["skill 1", "skill 2"],
-    education: "Computer Science Student at SFSU",
-    interests: ["interest 1", "interest 2", "interest 3"],
   },
 ];
