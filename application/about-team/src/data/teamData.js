@@ -4,7 +4,7 @@ export const teamMembers = [
     id: 1,
     name: "Nathan Johnson",
     title: "Team Lead",
-    image: "/public/team-photos/nathan.jpeg", // Replace with actual image path
+    image: "/team-photos/nathan.jpeg", // Remove /public/ from the path
     bio: "Pre-Law Student and Computer Science",
     email: "njohnson@sfsu.edu",
     linkedin: "www.linkedin.com/in/",
@@ -22,8 +22,8 @@ Beyond his technical expertise, Nathan brings resilience, adaptability, and a st
   {
     id: 2,
     name: "Sintia Plasencia ",
-    title: "Backend Developer",
-    image: "/public/team-photos/sintia.jpeg", // Replace with actual image path
+    title: "Backend Developer",  
+    image: "/team-photos/sintia.jpeg", // Remove /public/ from the path
     bio: "Backend-focused developer passionate about compilers, data structures, and scalable systems.",
     email: "splasenciadiaz@sfsu.edu",
     linkedin: "www.linkedin.com/in/sintia-plasencia-453a718b/",
@@ -41,7 +41,7 @@ Beyond her technical expertise, Sintia draws on her background as a Family Couns
     id: 3,
     name: "Joshua Juan",
     title: "GitHub Master",
-    image: "/public/team-photos/josh.jpg", // Replace with actual image path
+    image: "/team-photos/josh.jpg", // Remove /public/ from the path
     bio: "Github-oriented developer with interests in logistics, programming, and anything computer science.",
     email: "jjuan5@sfsu.com",
     linkedin: "https://www.linkedin.com/in/joshuajuan",
@@ -59,7 +59,7 @@ Beyond her technical expertise, Sintia draws on her background as a Family Couns
     id: 4,
     name: "Kirill Pavlov",
     title: "Software Engineer",
-    image: "/public/team-photos/kirill.jpeg", // Replace with actual image path
+    image: "/team-photos/kirill.jpeg", // Remove /public/ from the path
     bio: "Fullstack engineer specializing in web applications",
     email: "kpavlov@sfsu.edu",
     linkedin: "https://www.linkedin.com/in/kirillpavlov2020/",
@@ -74,7 +74,7 @@ Beyond her technical expertise, Sintia draws on her background as a Family Couns
     id: 5,
     name: "Momina Rezai",
     title: "Front and Backend Developer",
-    image: "/public/team-photos/momina.jpg", // Replace with actual image path
+    image: "/team-photos/momina.jpg", // Remove /public/ from the path
     bio: "Versatile developer comfortable with both frontend and backend.",
     email: "Mominarezai0@gmail.com",
     linkedin: "https://www.linkedin.com/in/momina-r-24468534b/",
