@@ -47,10 +47,10 @@ Beyond her technical expertise, Sintia draws on her background as a Family Couns
     linkedin: "https://www.linkedin.com/in/joshuajuan",
     github: "https://github.com/jjuan-SFSU",
     detailedBio:
-      'Joshua Juan is a Filipino-American senior attending San Francisco State University and majoring in Computer Science. Josh has always had a budding interest in software development and engineering as a child, following in the footsteps of his father who was once an Electrical Engineer working for Monster Cable. 
+      `Joshua Juan is a Filipino-American senior attending San Francisco State University and majoring in Computer Science. Josh has always had a budding interest in software development and engineering as a child, following in the footsteps of his father who was once an Electrical Engineer working for Monster Cable. 
         Having grown up playing video games, Josh desires to create something that, in his eyes, would last for generations and bring people together. Aside from programming, Josh also has a very big interest in art, specifically 2D art and graphic design. Josh aspires to be reliable in all facets of life, ranging from classwork to group projects; in 
         fact, he is a lead designer in the Game Development Club at SFSU and assists in planning and leading Asian American Christian Fellowship's chapter on campus. Outside of school, Josh enjoys spending time with friends and family, living life one day at a time and finding his faith. While he may brush himself off as something less, do not underestimate
-        him; he will do his part and use all of his skills at his disposal to get the job done.',
+        him; he will do his part and use all of his skills at his disposal to get the job done.`,
     skills: ["Organization", "Reliability"],
     education: "Computer Science Student at SFSU",
     interests: ["Graphic Design", "Video Game Design", "2D Character Design"],
