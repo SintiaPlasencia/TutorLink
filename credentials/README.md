@@ -7,9 +7,9 @@
 
 # Below is a list of items required. Missing items will causes points to be deducted from multiple milestone submissions.
 
-1. Server URL or IP
-2. SSH username
-3. SSH password or key.
+1. Server URL or IP | **172.31.25.41**
+2. SSH username | **ubuntu**
+3. SSH password or key. | **UPLOADED INTO CREDENTIALS FOLDER, PLEASE FIND THERE!**
     <br> If a ssh key is used please upload the key to the credentials folder.
 4. Database URL or IP and port used.
     <br><strong> NOTE THIS DOES NOT MEAN YOUR DATABASE NEEDS A PUBLIC FACING PORT.</strong> But knowing the IP and port number will help with SSH tunneling into the database. The default port is more than sufficient for this class.
@@ -18,7 +18,15 @@
 7. Database name (basically the name that contains all your tables)
 8. Instructions on how to use the above information.
 
+### HOW TO ACCESS THE SERVER
+
+1. Download the .pem key in the credentials folder. Keep track of what directory it is in.
+2. Open your terminal and access the directory that contains the .pem key. (Use ```cd``` followed by the directory name to move to the directory.)
+3. Paste the following command: ```ssh -i "TMO1-648-2.pem" ubuntu@ec2-54-211-227-245.compute-1.amazonaws.com```
+
 # Most important things to Remember
 ## These values need to kept update to date throughout the semester. <br>
 ## <strong>Failure to do so will result it points be deducted from milestone submissions.</strong><br>
 ## You may store the most of the above in this README.md file. DO NOT Store the SSH key or any keys in this README.md file.
+
+
