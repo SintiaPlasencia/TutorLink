@@ -30,9 +30,10 @@ export default function AboutUs() {
           </h2>
           <p className="body-text text-neutral-medium mb-8">
             This project is part of our coursework at San Francisco State
-            University. We're applying the knowledge we've gained in class to
-            build a real-world application, focusing on modern web development
-            practices, team collaboration, and user experience design.
+            University. We&apos;re applying the knowledge we&apos;ve gained in
+            class to build a real-world application, focusing on modern web
+            development practices, team collaboration, and user experience
+            design.
           </p>
 
           {/* Stats */}
