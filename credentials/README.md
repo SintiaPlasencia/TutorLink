@@ -23,11 +23,13 @@
 1. Download the .pem key in the credentials folder. Keep track of what directory it is in.
 2. Open your terminal and access the directory that contains the .pem key. (Use ```cd``` followed by the directory name to move to the directory.)
 3. Paste the following command: ```ssh -i "TMO1-648-2.pem" ubuntu@ec2-54-211-227-245.compute-1.amazonaws.com```
+4. Now that you are able to access the server, type in a browser: ```http://54.175.140.161:3001```
 
 # Most important things to Remember
 ## These values need to kept update to date throughout the semester. <br>
 ## <strong>Failure to do so will result it points be deducted from milestone submissions.</strong><br>
 ## You may store the most of the above in this README.md file. DO NOT Store the SSH key or any keys in this README.md file.
+
 
 
 
