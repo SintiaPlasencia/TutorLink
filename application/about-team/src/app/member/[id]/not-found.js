@@ -9,8 +9,8 @@ export default function NotFound() {
           Team Member Not Found
         </h2>
         <p className="body-text text-neutral-medium mb-8 max-w-md">
-          Sorry, we couldn't find the team member you're looking for. They may
-          have graduated or the link might be incorrect.
+          Sorry, we couldn&apos;t find the team member you&apos;re looking for.
+          They may have graduated or the link might be incorrect.
         </p>
         <Link href="/" className="btn-primary">
           <span>Back to Team</span>
