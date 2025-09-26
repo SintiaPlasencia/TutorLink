@@ -11,11 +11,11 @@
 2. SSH username | **ubuntu**
 3. SSH password or key. | **UPLOADED INTO CREDENTIALS FOLDER, PLEASE FIND THERE!**
     <br> If a ssh key is used please upload the key to the credentials folder.
-4. Database URL or IP and port used.
+4. Database URL or IP and port used. | **54.175.140.161**
     <br><strong> NOTE THIS DOES NOT MEAN YOUR DATABASE NEEDS A PUBLIC FACING PORT.</strong> But knowing the IP and port number will help with SSH tunneling into the database. The default port is more than sufficient for this class.
-5. Database username
-6. Database password
-7. Database name (basically the name that contains all your tables)
+5. Database username | **appuser**
+6. Database password | **NO PASSWORD**
+7. Database name (basically the name that contains all your tables) | **appdb**
 8. Instructions on how to use the above information.
 
 ### HOW TO ACCESS THE SERVER
@@ -23,10 +23,14 @@
 1. Download the .pem key in the credentials folder. Keep track of what directory it is in.
 2. Open your terminal and access the directory that contains the .pem key. (Use ```cd``` followed by the directory name to move to the directory.)
 3. Paste the following command: ```ssh -i "TMO1-648-2.pem" ubuntu@ec2-54-211-227-245.compute-1.amazonaws.com```
+4. Now that you are able to access the server, type in a browser: ```http://54.175.140.161:3001```
 
 # Most important things to Remember
 ## These values need to kept update to date throughout the semester. <br>
 ## <strong>Failure to do so will result it points be deducted from milestone submissions.</strong><br>
 ## You may store the most of the above in this README.md file. DO NOT Store the SSH key or any keys in this README.md file.
+
+
+
 
 
