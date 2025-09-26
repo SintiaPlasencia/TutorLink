@@ -37,8 +37,12 @@ export default function AboutUs() {
           </p>
 
           {/* Stats */}
-          <div className="grid grid-cols-2 md:grid-cols-4 gap-8 mt-12">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-8 mt-12">
             <div>
+              <div>
+                <div className="text-3xl font-bold text-primary mb-2">1</div>
+                <div className="caption text-neutral-medium">Team No</div>
+              </div>
               <div className="text-3xl font-bold text-primary mb-2">
                 {teamMembers.length}
               </div>

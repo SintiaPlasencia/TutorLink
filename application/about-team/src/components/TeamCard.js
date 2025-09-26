@@ -2,14 +2,10 @@
 
 import { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 
 export default function TeamCard({ member }) {
-  const [isExpanded, setIsExpanded] = useState(false);
   const [imageError, setImageError] = useState(false);
-
-  const toggleExpanded = () => {
-    setIsExpanded(!isExpanded);
-  };
 
   return (
     <div className="card">
@@ -26,7 +22,11 @@ export default function TeamCard({ member }) {
             />
           ) : (
             <div className="w-full h-full flex items-center justify-center bg-gray-300 text-gray-600">
-              <svg className="w-12 h-12" fill="currentColor" viewBox="0 0 24 24">
+              <svg
+                className="w-12 h-12"
+                fill="currentColor"
+                viewBox="0 0 24 24"
+              >
                 <path d="M12 12c2.21 0 4-1.79 4-4s-1.79-4-4-4-4 1.79-4 4 1.79 4 4 4zm0 2c-2.67 0-8 1.34-8 4v2h16v-2c0-2.66-5.33-4-8-4z" />
               </svg>
             </div>
@@ -73,100 +73,23 @@ export default function TeamCard({ member }) {
       </div>
 
       <div className="text-center">
-        <button onClick={toggleExpanded} className="btn-primary">
-          {isExpanded ? (
-            <>
-              <span>Read Less</span>
-              <svg
-                className="w-4 h-4 transform rotate-180"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M19 9l-7 7-7-7"
-                />
-              </svg>
-            </>
-          ) : (
-            <>
-              <span>Read More</span>
-              <svg
-                className="w-4 h-4"
-                fill="none"
-                stroke="currentColor"
-                viewBox="0 0 24 24"
-              >
-                <path
-                  strokeLinecap="round"
-                  strokeLinejoin="round"
-                  strokeWidth={2}
-                  d="M19 9l-7 7-7-7"
-                />
-              </svg>
-            </>
-          )}
-        </button>
+        <Link href={`/member/${member.id}`} className="btn-primary">
+          <span>View Profile</span>
+          <svg
+            className="w-4 h-4"
+            fill="none"
+            stroke="currentColor"
+            viewBox="0 0 24 24"
+          >
+            <path
+              strokeLinecap="round"
+              strokeLinejoin="round"
+              strokeWidth={2}
+              d="M9 5l7 7-7 7"
+            />
+          </svg>
+        </Link>
       </div>
-
-      {isExpanded && (
-        <div className="mt-6 pt-6 border-t border-neutral-light animate-in slide-in-from-top-2 duration-300">
-          <div className="mb-6">
-            <h4 className="font-semibold text-neutral-dark mb-3">About</h4>
-            <p className="body-text text-neutral-medium">
-              {member.detailedBio}
-            </p>
-          </div>
-
-          {member.education && (
-            <div className="mb-6">
-              <h4 className="font-semibold text-neutral-dark mb-3">
-                Education
-              </h4>
-              <p className="body-text text-neutral-medium">
-                {member.education}
-              </p>
-            </div>
-          )}
-
-          {member.skills && member.skills.length > 0 && (
-            <div className="mb-6">
-              <h4 className="font-semibold text-neutral-dark mb-3">Skills</h4>
-              <div className="flex flex-wrap gap-2">
-                {member.skills.map((skill, index) => (
-                  <span
-                    key={index}
-                    className="px-3 py-1 bg-neutral-light text-neutral-dark caption rounded-full"
-                  >
-                    {skill}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-
-          {member.interests && member.interests.length > 0 && (
-            <div>
-              <h4 className="font-semibold text-neutral-dark mb-3">
-                Interests
-              </h4>
-              <div className="flex flex-wrap gap-2">
-                {member.interests.map((interest, index) => (
-                  <span
-                    key={index}
-                    className="px-3 py-1 bg-accent-blue/10 text-accent-blue caption rounded-full"
-                  >
-                    {interest}
-                  </span>
-                ))}
-              </div>
-            </div>
-          )}
-        </div>
-      )}
     </div>
   );
 }
