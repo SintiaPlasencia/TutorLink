@@ -1,7 +1,58 @@
+"use client";
+
+import { useState, useEffect } from "react";
 import TeamCard from "../components/TeamCard";
-import { teamMembers } from "../data/teamData";
 
 export default function AboutUs() {
+  const [teamMembers, setTeamMembers] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+
+  useEffect(() => {
+    async function fetchTeamMembers() {
+      try {
+        const response = await fetch("/api/team");
+        const result = await response.json();
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || "Failed to fetch team members");
+        }
+
+        setTeamMembers(result.data);
+      } catch (err) {
+        setError(err.message);
+        console.error("Error fetching team members:", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchTeamMembers();
+  }, []);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-accent-blue mx-auto mb-4"></div>
+          <p className="body-text text-neutral-medium">
+            Loading team members...
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error) {
+    return (
+      <div className="min-h-screen flex items-center justify-center">
+        <div className="text-center">
+          <p className="body-text text-red-600">Error: {error}</p>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="min-h-screen">
       <section className="bg-white py-24 px-6">
