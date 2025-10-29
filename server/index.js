@@ -1,18 +1,37 @@
-import express from "express";
-import cors from "cors";
-import dotenv from "dotenv";
+import 'dotenv/config';
+import express from 'express';
+import cors from 'cors';
+import db from './db.js';
 
-dotenv.config();
-const app = express();
+import courses from './routes/courses.js';
+import tutorPosts from './routes/tutorPosts.js';
+import requests from './routes/requests.js';
+import tutorApplications from './routes/tutorApplications.js';
 
-app.use(cors());
+const app  = express();
+const port = process.env.PORT || 3001;
+
+app.use(cors({ origin: ['http://localhost:3000'], credentials: false }));
 app.use(express.json());
 
-app.get("/api/health", (req, res) => {
-  res.json({ ok: true, ts: Date.now() });
+// Health check
+app.get('/api/health', async (req, res) => {
+  try {
+    await db.raw('SELECT 1');
+    res.json({ status: 'ok', db: 'connected' });
+  } catch (e) {
+    res.status(500).json({ status: 'error', message: e.message });
+  }
 });
 
-const PORT = process.env.PORT || 3001;
-app.listen(PORT, () => {
-  console.log(`Backend running at http://localhost:${PORT}`);
+app.get('/', (req, res) => {
+  res.send('TutorLink backend is running!');
 });
+
+app.use('/api/courses', courses);
+app.use('/api/tutor-posts', tutorPosts);
+app.use('/api/requests', requests);
+app.use('/api/tutor-applications', tutorApplications);
+
+app.listen(port, () => console.log(`✅ Backend listening on http://localhost:${port}`));
+
