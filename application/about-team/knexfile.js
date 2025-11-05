@@ -1,4 +1,11 @@
-import "dotenv/config";
+import dotenv from "dotenv";
+import { fileURLToPath } from "url";
+import { dirname, join } from "path";
+
+// Load .env.local first (for Next.js compatibility), then .env as fallback
+const __dirname = dirname(fileURLToPath(import.meta.url));
+dotenv.config({ path: join(__dirname, ".env.local") });
+dotenv.config({ path: join(__dirname, ".env") });
 
 const base = {
   client: "mysql2",
