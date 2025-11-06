@@ -1,7 +1,10 @@
 import "dotenv/config";
+import dotenv from "dotenv";
 import express from "express";
 import cors from "cors";
 import db from "./db/knex.js";
+
+dotenv.config();
 
 import courses from "./routes/courses.js";
 import tutorPosts from "./routes/tutorPosts.js";
@@ -47,4 +50,3 @@ app.use("/api/tutor-applications", tutorApplications);
 app.listen(port, () =>
   console.log(`✅ Backend API listening on http://localhost:${port}`)
 );
-
