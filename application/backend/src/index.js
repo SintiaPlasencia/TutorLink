@@ -10,6 +10,7 @@ import courses from "./routes/courses.js";
 import tutorPosts from "./routes/tutorPosts.js";
 import requests from "./routes/requests.js";
 import tutorApplications from "./routes/tutorApplications.js";
+import vpSearch from "./routes/vpSearch.js";
 
 const app = express();
 const port = process.env.PORT || 3001;
@@ -46,6 +47,7 @@ app.use("/api/courses", courses);
 app.use("/api/tutor-posts", tutorPosts);
 app.use("/api/requests", requests);
 app.use("/api/tutor-applications", tutorApplications);
+app.use("/api/vp-search", vpSearch);
 
 app.listen(port, () =>
   console.log(`✅ Backend API listening on http://localhost:${port}`)

@@ -40,11 +40,10 @@ export default function SearchBar({
           <SelectValue placeholder="Category" />
         </SelectTrigger>
         <SelectContent>
-          <SelectItem value="all">All Subjects</SelectItem>
-          <SelectItem value="computer-science">Computer Science</SelectItem>
-          <SelectItem value="mathematics">Mathematics</SelectItem>
-          <SelectItem value="science">Science</SelectItem>
-          <SelectItem value="business">Business</SelectItem>
+          <SelectItem value="all">All Departments</SelectItem>
+          <SelectItem value="CSC">Computer Science (CSC)</SelectItem>
+          <SelectItem value="MATH">Mathematics (MATH)</SelectItem>
+          <SelectItem value="BIOL">Biology (BIOL)</SelectItem>
         </SelectContent>
       </Select>
       <div className="flex flex-1 gap-3">
