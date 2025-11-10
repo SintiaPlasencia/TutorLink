@@ -34,19 +34,19 @@ export default function SearchBar({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-3 sm:flex-row">
-      <Select value={category} onValueChange={setCategory}>
-        <SelectTrigger className="w-full sm:w-[220px]">
-          <SelectValue placeholder="Category" />
-        </SelectTrigger>
-        <SelectContent>
-          <SelectItem value="all">All Departments</SelectItem>
-          <SelectItem value="CSC">Computer Science (CSC)</SelectItem>
-          <SelectItem value="MATH">Mathematics (MATH)</SelectItem>
-          <SelectItem value="BIOL">Biology (BIOL)</SelectItem>
-        </SelectContent>
-      </Select>
-      <div className="flex flex-1 gap-3">
+    <form onSubmit={handleSubmit} className="w-full space-y-3">
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <Select value={category} onValueChange={setCategory}>
+          <SelectTrigger className="w-full sm:w-[220px]">
+            <SelectValue placeholder="Category" />
+          </SelectTrigger>
+          <SelectContent>
+            <SelectItem value="all">All Departments</SelectItem>
+            <SelectItem value="CSC">Computer Science (CSC)</SelectItem>
+            <SelectItem value="MATH">Mathematics (MATH)</SelectItem>
+            <SelectItem value="BIOL">Biology (BIOL)</SelectItem>
+          </SelectContent>
+        </Select>
         <div className="relative flex-1">
           <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
           <Input
@@ -57,7 +57,7 @@ export default function SearchBar({
             className="pl-10"
           />
         </div>
-        <Button type="submit" className="w-full sm:w-auto">
+        <Button type="submit" className="w-full sm:w-auto sm:px-8">
           Search
         </Button>
       </div>

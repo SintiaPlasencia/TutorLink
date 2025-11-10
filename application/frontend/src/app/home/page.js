@@ -62,21 +62,23 @@ export default function Home() {
     <main className="min-h-screen bg-background">
       <div className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
         <header className="mb-12 border-b border-border pb-8">
-          <div className="flex items-start justify-between">
+          <div className="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
             <div className="flex-1">
               <div className="mb-2 text-sm text-muted-foreground">
                 CSC 648 • Fall 2025 • Team 1
               </div>
-              <h1 className="text-4xl font-bold tracking-tight text-foreground">
+              <h1 className="text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
                 SFSU Tutoring Marketplace
               </h1>
               <p className="mt-1 text-sm text-muted-foreground">
                 Find peer tutors for your SFSU courses
               </p>
             </div>
-            <div className="flex gap-3">
-              <Button variant="outline">Log in</Button>
-              <Button>Sign up</Button>
+            <div className="flex gap-3 sm:shrink-0">
+              <Button variant="outline" className="flex-1 sm:flex-none">
+                Log in
+              </Button>
+              <Button className="flex-1 sm:flex-none">Sign up</Button>
             </div>
           </div>
         </header>
