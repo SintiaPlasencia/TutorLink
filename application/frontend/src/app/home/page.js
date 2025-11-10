@@ -32,7 +32,7 @@ export default function Home() {
         params.append("category", category);
       }
 
-      const url = `${API_URL}/api/vp-search${
+      const url = `${API_URL}/vp-search${
         params.toString() ? `?${params.toString()}` : ""
       }`;
       const response = await fetch(url);
