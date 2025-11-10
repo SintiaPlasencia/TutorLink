@@ -1,5 +1,6 @@
 import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
+import Header from "@/components/Header";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -12,11 +13,11 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
-  title: "About Our Team - CSC 648 Project",
+  title: "SFSU Tutoring Marketplace - CSC 648 Project",
   description:
-    "Meet our talented team of computer science students at San Francisco State University working on innovative software solutions.",
+    "Find peer tutors for your SFSU courses. A marketplace connecting students with qualified tutors.",
   keywords:
-    "SFSU, computer science, team, students, software development, CSC 648",
+    "SFSU, tutoring, computer science, students, peer tutoring, CSC 648",
 };
 
 export default function RootLayout({ children }) {
@@ -25,6 +26,7 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} antialiased`}
       >
+        <Header />
         {children}
       </body>
     </html>
