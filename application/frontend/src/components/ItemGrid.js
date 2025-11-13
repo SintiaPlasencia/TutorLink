@@ -1,3 +1,6 @@
+"use client";
+
+import { useState } from "react";
 import {
   Card,
   CardContent,
@@ -5,8 +8,22 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import ContactModal from "@/components/ContactModal";
 
 export function ItemGrid({ items }) {
+  const [selectedTutor, setSelectedTutor] = useState(null);
+  const [isModalOpen, setIsModalOpen] = useState(false);
+
+  const handleContactClick = (tutor) => {
+    setSelectedTutor(tutor);
+    setIsModalOpen(true);
+  };
+
+  const handleCloseModal = () => {
+    setIsModalOpen(false);
+    setSelectedTutor(null);
+  };
   if (items.length === 0) {
     return (
       <div className="flex min-h-[400px] items-center justify-center">
@@ -23,48 +40,69 @@ export function ItemGrid({ items }) {
   }
 
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {items.map((item) => (
-        <Card key={item.post_id} className="transition-shadow hover:shadow-lg">
-          <CardHeader>
-            <div className="mb-4 flex items-start gap-3">
-              <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full bg-gray-300"></div>
-              <div className="flex-1">
-                <h3 className="font-semibold text-base">
-                  {item.name_first} {item.name_last}
-                </h3>
-                <p className="text-sm text-muted-foreground">
-                  {item.year} • {item.major}
-                </p>
+    <>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {items.map((item) => (
+          <Card
+            key={item.post_id}
+            className="transition-shadow hover:shadow-lg flex flex-col"
+          >
+            <CardHeader>
+              <div className="mb-4 flex items-start gap-3">
+                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full bg-gray-300"></div>
+                <div className="flex-1">
+                  <h3 className="font-semibold text-base">
+                    {item.name_first} {item.name_last}
+                  </h3>
+                  <p className="text-sm text-muted-foreground">
+                    {item.year} • {item.major}
+                  </p>
+                </div>
               </div>
-            </div>
-            <div className="mb-2 flex items-center justify-between">
-              <span className="inline-flex items-center rounded-md bg-muted px-2 py-1 text-xs font-medium text-muted-foreground uppercase">
-                {item.department}
-              </span>
-              <span className="text-lg font-bold text-primary">
-                ${item.hourly_rate}/hr
-              </span>
-            </div>
-            <CardTitle className="text-lg">
-              {item.course_code}: {item.course_name}
-            </CardTitle>
-          </CardHeader>
-          <CardContent>
-            <CardDescription className="leading-relaxed mb-3">
-              {item.bio_intro}
-            </CardDescription>
-            {item.availability_text && (
-              <div className="mt-3 pt-3 border-t border-border">
-                <p className="text-xs text-muted-foreground">
-                  <span className="font-semibold">Available:</span>{" "}
-                  {item.availability_text}
-                </p>
+              <div className="mb-2 flex items-center justify-between">
+                <span className="inline-flex items-center rounded-md bg-muted px-2 py-1 text-xs font-medium text-muted-foreground uppercase">
+                  {item.department}
+                </span>
+                <span className="text-lg font-bold text-primary">
+                  ${item.hourly_rate}/hr
+                </span>
               </div>
-            )}
-          </CardContent>
-        </Card>
-      ))}
-    </div>
+              <CardTitle className="text-lg">
+                {item.course_code}: {item.course_name}
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="flex-1 flex flex-col">
+              <CardDescription className="leading-relaxed mb-3 flex-1">
+                {item.bio_intro}
+              </CardDescription>
+              {item.availability_text && (
+                <div className="mt-3 pt-3 border-t border-border">
+                  <p className="text-xs text-muted-foreground">
+                    <span className="font-semibold">Available:</span>{" "}
+                    {item.availability_text}
+                  </p>
+                </div>
+              )}
+              <div className="mt-4 pt-4 border-t border-border">
+                <Button
+                  className="w-full"
+                  onClick={() => handleContactClick(item)}
+                >
+                  Contact Me
+                </Button>
+              </div>
+            </CardContent>
+          </Card>
+        ))}
+      </div>
+
+      {selectedTutor && (
+        <ContactModal
+          isOpen={isModalOpen}
+          onClose={handleCloseModal}
+          tutor={selectedTutor}
+        />
+      )}
+    </>
   );
 }
