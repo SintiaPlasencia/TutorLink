@@ -44,10 +44,14 @@ export default function Header() {
 
           {/* Action Buttons */}
           <div className="flex items-center gap-3">
-            <Button variant="outline" size="sm" className="hidden sm:flex">
-              Log in
-            </Button>
-            <Button size="sm">Sign up</Button>
+            <Link href="/login">
+              <Button variant="outline" size="sm" className="hidden sm:flex">
+                Log in
+              </Button>
+            </Link>
+            <Link href="/signup">
+              <Button size="sm">Sign up</Button>
+            </Link>
           </div>
         </div>
 
