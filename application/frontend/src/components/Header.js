@@ -30,6 +30,16 @@ export default function Header() {
                 Find Tutors
               </Link>
               <Link
+                href="/dashboard"
+                className={`text-sm font-medium transition-colors hover:text-foreground ${
+                  pathname === "/dashboard"
+                    ? "text-foreground"
+                    : "text-muted-foreground"
+                }`}
+              >
+                Dashboard
+              </Link>
+              <Link
                 href="/about-team"
                 className={`text-sm font-medium transition-colors hover:text-foreground ${
                   pathname === "/about-team"
@@ -64,6 +74,16 @@ export default function Header() {
             }`}
           >
             Find Tutors
+          </Link>
+          <Link
+            href="/dashboard"
+            className={`text-sm font-medium transition-colors hover:text-foreground ${
+              pathname === "/dashboard"
+                ? "text-foreground"
+                : "text-muted-foreground"
+            }`}
+          >
+            Dashboard
           </Link>
           <Link
             href="/about-team"
