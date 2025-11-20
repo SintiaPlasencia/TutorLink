@@ -141,92 +141,104 @@ export default function SearchBar({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="w-full space-y-3" ref={searchRef}>
-      <div className="flex flex-col gap-3 sm:flex-row">
+    <form onSubmit={handleSubmit} className="w-full" ref={searchRef}>
+      {/* Amazon-style integrated search bar */}
+      <div className="relative flex items-stretch rounded-lg overflow-hidden border border-border bg-background hover:border-primary transition-colors">
+        {/* Category Dropdown - Left Side */}
         <Select value={category} onValueChange={handleCategoryChange}>
-          <SelectTrigger className="w-full sm:w-[220px]">
-            <SelectValue placeholder="Category" />
+          <SelectTrigger className="w-[140px] sm:w-[160px] border-0 border-r rounded-none focus:ring-0 bg-muted/30 hover:bg-muted/50">
+            <SelectValue placeholder="All" />
           </SelectTrigger>
           <SelectContent>
-            <SelectItem value="all">All Departments</SelectItem>
-            <SelectItem value="CSC">Computer Science (CSC)</SelectItem>
-            <SelectItem value="MATH">Mathematics (MATH)</SelectItem>
-            <SelectItem value="BIOL">Biology (BIOL)</SelectItem>
+            <SelectItem value="all">All</SelectItem>
+            <SelectItem value="CSC">CSC</SelectItem>
+            <SelectItem value="MATH">MATH</SelectItem>
+            <SelectItem value="BIOL">BIOL</SelectItem>
+            <SelectItem value="PHYS">PHYS</SelectItem>
+            <SelectItem value="CHEM">CHEM</SelectItem>
           </SelectContent>
         </Select>
+
+        {/* Search Input - Middle */}
         <div className="relative flex-1">
-          <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground z-10" />
           <Input
             type="text"
-            placeholder="Search for courses or topics..."
+            placeholder="Search courses, topics, or tutors..."
             value={query}
             onChange={handleQueryChange}
             onKeyDown={handleKeyDown}
             onFocus={() => {
               if (suggestions.length > 0) setShowDropdown(true);
             }}
-            className="pl-10"
+            className="border-0 focus-visible:ring-0 focus-visible:ring-offset-0 rounded-none h-full"
             autoComplete="off"
           />
+        </div>
 
-          {/* Dropdown */}
-          {showDropdown && (
-            <div className="absolute top-full left-0 right-0 mt-2 bg-background border border-border rounded-lg shadow-lg max-h-[400px] overflow-y-auto z-50">
-              {loading ? (
-                <div className="p-4 text-sm text-muted-foreground text-center">
-                  Searching...
-                </div>
-              ) : suggestions.length > 0 ? (
-                <div className="py-2">
-                  {suggestions.map((suggestion, index) => (
-                    <button
-                      key={suggestion.id || index}
-                      type="button"
-                      onClick={() => handleSuggestionClick(suggestion)}
-                      className={`w-full px-4 py-3 text-left hover:bg-accent transition-colors flex items-start gap-3 ${
-                        selectedIndex === index ? "bg-accent" : ""
-                      }`}
-                    >
-                      <Search className="h-4 w-4 mt-0.5 text-muted-foreground shrink-0" />
-                      <div className="flex-1 min-w-0">
-                        <div className="flex items-center gap-2 flex-wrap">
-                          {suggestion.course_code && (
-                            <span className="font-semibold text-foreground">
-                              {suggestion.course_code}
-                            </span>
-                          )}
-                          {suggestion.course_name && (
-                            <span className="text-sm text-muted-foreground truncate">
-                              {suggestion.course_name}
-                            </span>
-                          )}
-                        </div>
-                        {suggestion.title && (
-                          <div className="text-sm text-foreground mt-1">
-                            {suggestion.title}
-                          </div>
-                        )}
-                        {suggestion.hourly_rate && (
-                          <div className="text-xs text-muted-foreground mt-1">
-                            ${suggestion.hourly_rate}/hr
-                          </div>
-                        )}
+        {/* Search Button - Right Side */}
+        <Button 
+          type="submit" 
+          className="rounded-none px-6 sm:px-8 border-0"
+          size="default"
+        >
+          <Search className="h-4 w-4 sm:mr-2" />
+          <span className="hidden sm:inline">Search</span>
+        </Button>
+      </div>
+
+      {/* Suggestions Dropdown */}
+      {showDropdown && (
+        <div className="absolute top-full left-0 right-0 mt-2 bg-background border border-border rounded-lg shadow-lg max-h-[400px] overflow-y-auto z-50">
+          {loading ? (
+            <div className="p-4 text-sm text-muted-foreground text-center">
+              Searching...
+            </div>
+          ) : suggestions.length > 0 ? (
+            <div className="py-2">
+              {suggestions.map((suggestion, index) => (
+                <button
+                  key={suggestion.id || index}
+                  type="button"
+                  onClick={() => handleSuggestionClick(suggestion)}
+                  className={`w-full px-4 py-3 text-left hover:bg-accent transition-colors flex items-start gap-3 ${
+                    selectedIndex === index ? "bg-accent" : ""
+                  }`}
+                >
+                  <Search className="h-4 w-4 mt-0.5 text-muted-foreground shrink-0" />
+                  <div className="flex-1 min-w-0">
+                    <div className="flex items-center gap-2 flex-wrap">
+                      {suggestion.course_code && (
+                        <span className="font-semibold text-foreground">
+                          {suggestion.course_code}
+                        </span>
+                      )}
+                      {suggestion.course_name && (
+                        <span className="text-sm text-muted-foreground truncate">
+                          {suggestion.course_name}
+                        </span>
+                      )}
+                    </div>
+                    {suggestion.title && (
+                      <div className="text-sm text-foreground mt-1">
+                        {suggestion.title}
                       </div>
-                    </button>
-                  ))}
-                </div>
-              ) : (
-                <div className="p-4 text-sm text-muted-foreground text-center">
-                  No results found
-                </div>
-              )}
+                    )}
+                    {suggestion.hourly_rate && (
+                      <div className="text-xs text-muted-foreground mt-1">
+                        ${suggestion.hourly_rate}/hr
+                      </div>
+                    )}
+                  </div>
+                </button>
+              ))}
+            </div>
+          ) : (
+            <div className="p-4 text-sm text-muted-foreground text-center">
+              No results found
             </div>
           )}
         </div>
-        <Button type="submit" className="w-full sm:w-auto sm:px-8">
-          Search
-        </Button>
-      </div>
+      )}
     </form>
   );
 }

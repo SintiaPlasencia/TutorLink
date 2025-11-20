@@ -1,12 +1,20 @@
 @import "tailwindcss";
-@import url("https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap");
 @import "tw-animate-css";
 
 @custom-variant dark (&:is(.dark *));
 
+/* Source Sans 3 Variable Font */
+@font-face {
+  font-family: "Source Sans 3";
+  src: url("/fonts/SourceSans3-VariableFont_wght.ttf") format("truetype");
+  font-weight: 200 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 :root {
   /* Design System Colors */
-  --primary-orange: #ff6b35;
+  --primary-orange: #231161;
   --dark-charcoal: #2c2c2c;
   --medium-gray: #666666;
   --light-gray: #f5f5f5;
@@ -90,7 +98,7 @@
   --color-neutral-light: var(--light-gray);
   --color-accent-blue: var(--professional-blue);
   --color-accent-green: var(--success-green);
-  --font-sans: "Inter", var(--font-geist-sans), system-ui, sans-serif;
+  --font-sans: "Source Sans 3", var(--font-geist-sans), system-ui, sans-serif;
   --font-mono: var(--font-geist-mono);
   --color-sidebar-ring: var(--sidebar-ring);
   --color-sidebar-border: var(--sidebar-border);
@@ -127,7 +135,7 @@
 }
 
 body {
-  font-family: "Inter", system-ui, sans-serif;
+  font-family: "Source Sans 3", system-ui, sans-serif;
   line-height: 1.6;
 }
 
@@ -172,7 +180,7 @@ body {
 }
 
 .btn-primary:hover {
-  background: #e55a2b;
+  background: #1a0d4a;
   transform: scale(1.02);
 }
 
