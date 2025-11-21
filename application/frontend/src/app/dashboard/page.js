@@ -13,127 +13,137 @@ import {
 
 export default function DashboardPage() {
   const [userName] = useState("John"); // Placeholder - will come from auth context later
-  const [notificationCount] = useState(2); // Placeholder - will come from backend later
+
+  // Mock data for incoming tutor requests - will come from backend later
+  const [messages] = useState([
+    {
+      id: 1,
+      studentName: "Sarah Chen",
+      course: "CSC 648 - Software Engineering",
+      topic: "Help with Database Design",
+      message:
+        "Hi! I need help understanding relational database design and normalization for our project.",
+      timestamp: "2 hours ago",
+      isNew: true,
+    },
+    {
+      id: 2,
+      studentName: "Marcus Johnson",
+      course: "MATH 226 - Calculus II",
+      topic: "Integration Techniques",
+      message:
+        "Looking for help with integration by parts and trigonometric substitution.",
+      timestamp: "5 hours ago",
+      isNew: true,
+    },
+    {
+      id: 3,
+      studentName: "Emily Rodriguez",
+      course: "CSC 413 - Software Development",
+      topic: "React Hooks Question",
+      message:
+        "Can you help me understand useEffect and custom hooks? I'm struggling with my project.",
+      timestamp: "1 day ago",
+      isNew: false,
+    },
+  ]);
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Main Content */}
-      <main className="mx-auto max-w-7xl px-4 py-8 sm:px-6 lg:px-8">
-        {/* Welcome Section */}
-        <div className="mb-8">
-          <h1 className="mb-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
-            Welcome back, {userName}! 👋
+      <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
+        {/* Welcome Section - Minimal */}
+        <div className="mb-10">
+          <h1 className="text-2xl font-semibold text-foreground">
+            Welcome back, {userName}
           </h1>
-          <p className="text-lg italic text-muted-foreground">
-            What would you like to do today?
-          </p>
         </div>
 
-        {/* Action Cards */}
-        <div className="mb-8 grid gap-6 md:grid-cols-2">
-          {/* Find Tutors Card */}
+        {/* Quick Actions - Minimal */}
+        <div className="mb-10 flex flex-wrap gap-3">
           <Link href="/home">
-            <Card className="h-full cursor-pointer bg-black text-white transition-transform hover:scale-[1.02] hover:shadow-xl">
-              <CardContent className="flex min-h-[180px] flex-col items-center justify-center p-8 text-center">
-                <div className="mb-4 text-5xl">🔍</div>
-                <h2 className="mb-2 text-2xl font-bold">Find Tutors</h2>
-                <p className="italic text-gray-300">
-                  Browse and search for available tutors
-                </p>
-              </CardContent>
-            </Card>
+            <Button
+              variant="default"
+              size="lg"
+              className="bg-black hover:bg-black/90"
+            >
+              Find Tutors
+            </Button>
           </Link>
-
-          {/* Create Tutoring Post Card */}
           <Link href="/create-post">
-            <Card className="h-full cursor-pointer border-2 transition-transform hover:scale-[1.02] hover:shadow-xl">
-              <CardContent className="flex min-h-[180px] flex-col items-center justify-center p-8 text-center">
-                <div className="mb-4 text-5xl">📝</div>
-                <h2 className="mb-2 text-2xl font-bold text-foreground">
-                  Create Tutoring Post
-                </h2>
-                <p className="italic text-muted-foreground">
-                  Post what you need help with
-                </p>
-              </CardContent>
-            </Card>
+            <Button variant="outline" size="lg">
+              Create Post
+            </Button>
+          </Link>
+          <Link href="/profile">
+            <Button variant="outline" size="lg">
+              My Profile
+            </Button>
           </Link>
         </div>
 
-        {/* Account Options Section */}
-        <div className="mt-12">
-          <h2 className="mb-6 text-xl font-semibold text-foreground">
-            Account Options
-          </h2>
+        {/* Messages Section */}
+        <div className="mb-10">
+          <div className="mb-4 flex items-center justify-between">
+            <h2 className="text-xl font-semibold text-foreground">Messages</h2>
+            {messages.filter((m) => m.isNew).length > 0 && (
+              <span className="rounded-full bg-red-500 px-3 py-1 text-xs font-medium text-white">
+                {messages.filter((m) => m.isNew).length} new
+              </span>
+            )}
+          </div>
 
-          <div className="space-y-4">
-            {/* Become a Tutor */}
-            <Card>
-              <CardHeader className="pb-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <CardTitle className="text-lg font-bold">
-                      Become a Tutor
-                    </CardTitle>
-                    <CardDescription className="mt-1 italic">
-                      Create your tutor profile and start offering tutoring
-                      services
-                    </CardDescription>
-                  </div>
-                  <Link href="/become-tutor">
-                    <Button
-                      variant="default"
-                      size="lg"
-                      className="ml-4 bg-black hover:bg-black/90"
-                    >
-                      Get Started
-                    </Button>
-                  </Link>
-                </div>
-              </CardHeader>
-            </Card>
-
-            {/* My Tutoring Posts */}
-            <Card>
-              <CardHeader className="pb-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <CardTitle className="text-lg font-bold">
-                      My Tutoring Posts
-                    </CardTitle>
-                    <CardDescription className="mt-1 italic">
-                      View and manage your tutoring requests
-                    </CardDescription>
-                  </div>
-                  <Link href="/my-posts">
-                    <Button variant="outline" size="lg" className="ml-4">
-                      View Posts
-                    </Button>
-                  </Link>
-                </div>
-              </CardHeader>
-            </Card>
-
-            {/* My Profile */}
-            <Card>
-              <CardHeader className="pb-3">
-                <div className="flex items-center justify-between">
-                  <div className="flex-1">
-                    <CardTitle className="text-lg font-bold">
-                      My Profile
-                    </CardTitle>
-                    <CardDescription className="mt-1 italic">
-                      Edit your account information and preferences
-                    </CardDescription>
-                  </div>
-                  <Link href="/profile">
-                    <Button variant="outline" size="lg" className="ml-4">
-                      Edit Profile
-                    </Button>
-                  </Link>
-                </div>
-              </CardHeader>
-            </Card>
+          <div className="space-y-3">
+            {messages.length === 0 ? (
+              <Card>
+                <CardContent className="flex min-h-[200px] flex-col items-center justify-center p-8 text-center">
+                  <div className="mb-3 text-4xl opacity-40">📭</div>
+                  <p className="text-muted-foreground">No messages yet</p>
+                </CardContent>
+              </Card>
+            ) : (
+              messages.map((message) => (
+                <Card
+                  key={message.id}
+                  className={`cursor-pointer transition-all hover:shadow-md ${
+                    message.isNew ? "border-l-4 border-l-black" : ""
+                  }`}
+                >
+                  <CardHeader className="pb-3">
+                    <div className="flex items-start justify-between">
+                      <div className="flex-1">
+                        <div className="flex items-center gap-2">
+                          <CardTitle className="text-base font-semibold">
+                            {message.studentName}
+                          </CardTitle>
+                        </div>
+                        <CardDescription className="mt-1 text-sm">
+                          {message.course}
+                        </CardDescription>
+                      </div>
+                      <span className="text-xs text-muted-foreground">
+                        {message.timestamp}
+                      </span>
+                    </div>
+                  </CardHeader>
+                  <CardContent>
+                    <h3 className="mb-2 font-medium text-foreground">
+                      {message.topic}
+                    </h3>
+                    <p className="mb-4 text-sm text-muted-foreground">
+                      {message.message}
+                    </p>
+                    <div className="flex gap-2">
+                      <Button size="sm" className="bg-black hover:bg-black/90">
+                        Reply
+                      </Button>
+                      <Button size="sm" variant="outline">
+                        View Details
+                      </Button>
+                    </div>
+                  </CardContent>
+                </Card>
+              ))
+            )}
           </div>
         </div>
       </main>
