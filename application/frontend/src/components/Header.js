@@ -19,7 +19,7 @@ export default function Header() {
     if (category && category !== "all") {
       params.append("category", category);
     }
-    
+
     const queryString = params.toString();
     router.push(`/home${queryString ? `?${queryString}` : ""}`);
   };
@@ -29,7 +29,7 @@ export default function Header() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="flex h-16 items-center justify-between gap-4">
           {/* Logo */}
-          <Link href="/home" className="flex items-center gap-2 shrink-0">
+          <Link href="/" className="flex items-center gap-2 shrink-0">
             <Image
               src="/tutorlink-logo.png"
               alt="SFSU Tutoring"
