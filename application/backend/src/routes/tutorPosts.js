@@ -1,3 +1,10 @@
+/**
+ * File: src/routes/tutorPosts.js
+ * Team: CSC648-FA25-03-TEAM01
+ * Purpose: API endpoints for listing tutor_posts with optional search by course or tutor name.
+ * Notes: Used on the main search/landing page of the tutoring app.
+ */
+
 import { Router } from "express";
 import db from "../db/knex.js";
 

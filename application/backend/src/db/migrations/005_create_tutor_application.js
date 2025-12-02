@@ -1,3 +1,10 @@
+/**
+ * File: src/db/migrations/005_create_tutor_application.js
+ * Team: CSC648-FA25-03-TEAM01
+ * Purpose: Create tutor_applications table for students applying to become tutors.
+ * Notes: Tracks application status and optional reviewer information.
+ */
+
 export async function up(knex) {
     await knex.schema.createTable('tutor_application', (t) => {
       t.increments('application_id').primary();

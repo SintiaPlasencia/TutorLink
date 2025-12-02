@@ -1,3 +1,10 @@
+/**
+ * File: src/db/migrations/001_create_course.js
+ * Team: CSC648-FA25-03-TEAM01
+ * Purpose: Create the courses table to store course information used in tutor posts and tutoring requests.
+ * Notes: Course code is the primary identifier (e.g., CSC 648).
+ */
+
 export async function up(knex) {
     await knex.schema.createTable('course', (t) => {
       t.string('course_code', 16).primary();     // e.g., CSC 648

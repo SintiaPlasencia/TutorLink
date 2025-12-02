@@ -1,3 +1,10 @@
+/**
+ * File: src/db/migrations/003_create_tutor_post.js
+ * Team: CSC648-FA25-03-TEAM01
+ * Purpose: Create tutor_posts table to store public tutor listings shown on the search page.
+ * Notes: Each post links a tutor to the course they can teach.
+ */
+
 export async function up(knex) {
     await knex.schema.createTable('tutor_post', (t) => {
       t.increments('post_id').primary();

@@ -1,3 +1,9 @@
+/**
+ * File: src/db/migrations/001_create_user_account.js
+ * Team: CSC648-FA25-03-TEAM01
+ * Purpose: Create users table to store student and tutor account information.
+ */
+
 export async function up(knex) {
     await knex.schema.createTable('user_account', (t) => {
       t.increments('user_id').primary();

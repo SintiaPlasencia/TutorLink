@@ -1,3 +1,10 @@
+/**
+ * File: knexfile.js
+ * Team: CSC648-FA25-03-TEAM01
+ * Purpose: Environment-based Knex configuration for migrations and seeds.
+ * Notes: Loads MySQL2 connection settings from .env and applies shared base config.
+ */
+
 import dotenv from "dotenv";
 import { fileURLToPath } from "url";
 import { dirname, join } from "path";

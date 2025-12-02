@@ -1,5 +1,8 @@
 /**
- * Seed data for VP Users (Tutors)
+ * File: src/db/seeds/002_users.js
+ * Team: CSC648-FA25-03-TEAM01
+ * Purpose: Seed the users table with demo tutor accounts for the Vertical Prototype (VP).
+ * Notes: Password hashes are dummy values used only for development/testing.
  */
 
 export async function seed(knex) {

@@ -1,3 +1,10 @@
+/**
+ * File: src/routes/courses.js
+ * Team: CSC648-FA25-03-TEAM01
+ * Purpose: API endpoints for listing and searching available courses.
+ * Notes: Used by the frontend to power course dropdowns and search suggestions.
+ */
+
 import { Router } from "express";
 import db from "../db/knex.js";
 

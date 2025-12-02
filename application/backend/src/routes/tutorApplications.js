@@ -1,3 +1,10 @@
+/**
+ * File: src/routes/tutorApplications.js
+ * Team: CSC648-FA25-03-TEAM01
+ * Purpose: API endpoints for submitting tutor_applications.
+ * Notes: Used when a student applies to become a tutor in the system.
+ */
+
 import { Router } from "express";
 import db from "../db/knex.js";
 

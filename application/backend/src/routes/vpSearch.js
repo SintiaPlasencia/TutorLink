@@ -1,7 +1,8 @@
 /**
- * VP Search Route
- * Handles searching tutor posts for the Vertical Prototype
- * Implements category filter and text search with AND logic
+ * File: src/routes/vpSearch.js
+ * Team: CSC648-FA25-03-TEAM01
+ * Purpose: VP search endpoints for tutor_posts with category and text filters.
+ * Notes: Used by the Vertical Prototype search UI to demo realistic tutor search.
  */
 
 import express from "express";

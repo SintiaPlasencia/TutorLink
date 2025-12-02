@@ -1,3 +1,10 @@
+/**
+ * File: src/index.js
+ * Team: CSC648-FA25-03-TEAM01
+ * Purpose: Express server entry point for TutorLink backend.
+ * Notes: Configures middleware, CORS, health checks, and mounts API routes.
+ */
+
 import "dotenv/config";
 import dotenv from "dotenv";
 import express from "express";

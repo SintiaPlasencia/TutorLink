@@ -1,3 +1,10 @@
+/**
+ * File: src/routes/requests.js
+ * Team: CSC648-FA25-03-TEAM01
+ * Purpose: API endpoints for creating tutoring requests between students and tutors.
+ * Notes: Each request links a requester, a tutor, and the originating tutor_post.
+ */
+
 import { Router } from "express";
 import db from "../db/knex.js";
 

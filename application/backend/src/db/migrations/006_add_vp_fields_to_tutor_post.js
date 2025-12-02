@@ -1,6 +1,8 @@
 /**
- * Migration: Add VP fields to tutor_post table
- * Adds hourly_rate and profile_image_url for Vertical Prototype
+ * File: src/db/migrations/006_add_vp_fields_to_tutor_posts.js
+ * Team: CSC648-FA25-03-TEAM01
+ * Purpose: Add hourly_rate and profile_image_url fields to tutor_posts for Vertical Prototype (VP).
+ * Notes: These fields support richer tutor profiles in the search UI.
  */
 
 export const up = async (knex) => {

@@ -1,3 +1,10 @@
+/**
+ * File: src/db/seeds/001_courses.js
+ * Team: CSC648-FA25-03-TEAM01
+ * Purpose: Seed the courses table with a realistic set of commonly-used SFSU courses.
+ * Notes: These courses support search, tutor posts, and tutoring request flows.
+ */
+
 export async function seed(knex) {
     await knex('course').del();
     await knex('course').insert([
