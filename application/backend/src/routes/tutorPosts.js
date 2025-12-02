@@ -1,8 +1,11 @@
 /**
  * File: src/routes/tutorPosts.js
  * Team: CSC648-FA25-03-TEAM01
- * Purpose: API endpoints for listing tutor_posts with optional search by course or tutor name.
- * Notes: Used on the main search/landing page of the tutoring app.
+ * Purpose: API endpoint for listing tutor_post records with optional search
+ *          by course code or tutor full name.
+ * Notes:
+ *  - Only returns posts where is_live = true so students see approved tutors.
+ *  - Used by the main search/landing page of the tutoring app.
  */
 
 import { Router } from "express";
@@ -14,16 +17,23 @@ const router = Router();
 router.get("/", async (req, res) => {
   const course = (req.query.course || "").trim();
   const name = (req.query.name || "").trim();
+
   try {
     const rows = await db("tutor_post as p")
       .join("user_account as u", "u.user_id", "p.tutor_id")
       .join("course as c", "c.course_code", "p.course_code")
+      // Only show approved / live tutor posts in public search
+      .where("p.is_live", true)
       .modify((qb) => {
-        if (course) qb.where("p.course_code", "like", `%${course}%`);
-        if (name)
-          qb.whereRaw(`CONCAT(u.name_first,' ',u.name_last) LIKE ?`, [
+        if (course) {
+          qb.where("p.course_code", "like", `%${course}%`);
+        }
+        if (name) {
+          // Match on full name so search feels natural to students
+          qb.whereRaw(`CONCAT(u.name_first, ' ', u.name_last) LIKE ?`, [
             `%${name}%`,
           ]);
+        }
       })
       .select(
         "p.post_id",
@@ -35,6 +45,7 @@ router.get("/", async (req, res) => {
         "u.name_last",
         "p.bio_intro",
         "p.availability_text",
+        "p.hourly_rate",
         "p.updated_at"
       )
       .orderBy([
@@ -42,11 +53,14 @@ router.get("/", async (req, res) => {
         { column: "p.updated_at", order: "desc" },
       ]);
 
-    res.json(rows);
+    return res.json(rows);
   } catch (e) {
-    res.status(500).json({ error: e.message });
+    // Return structured error so frontend can debug & show a friendly message
+    return res.status(500).json({
+      error: "Failed to load tutor posts",
+      message: e.message,
+    });
   }
 });
 
 export default router;
-
