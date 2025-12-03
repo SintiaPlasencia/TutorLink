@@ -130,7 +130,20 @@ export async function seed(knex) {
       hourly_rate: 31.00,
       profile_image_url: null,
       is_live: true
-    }
+    },
+    {
+      post_id: 10,
+      tutor_id: 2,
+      course_code: 'CSC 340',
+      gpa: 3.76,
+      year: 'Junior',
+      major: 'Computer Science',
+      availability_text: 'Fridays 9 AM-12 PM, Saturdays 1-4 PM',
+      bio_intro: 'Hello! I am Michael, and I love helping students understand data structures through hands-on examples and visual explanations. I focus on breaking down recursion, graphs, and trees in a way that finally makes sense.',
+      hourly_rate: 29.00,
+      profile_image_url: null,
+      is_live: true
+  }
   ]);
 }
 
