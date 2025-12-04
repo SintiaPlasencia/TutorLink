@@ -1,8 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import Link from "next/link";
 import { Button } from "@/components/ui/button";
-import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
 import {
   Dialog,
@@ -11,87 +11,138 @@ import {
   DialogTitle,
   DialogDescription,
 } from "@/components/ui/dialog";
+import { useAuth } from "@/context/AuthContext";
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
 
 export default function ContactModal({ isOpen, onClose, tutor }) {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    subject: "",
-    message: "",
-  });
+  const { user, isAuthenticated } = useAuth();
+  const [message, setMessage] = useState("");
+  const [contactMethod, setContactMethod] = useState("email");
   const [loading, setLoading] = useState(false);
   const [success, setSuccess] = useState(false);
   const [error, setError] = useState("");
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
+  // Reset form when modal opens
+  useEffect(() => {
+    if (isOpen) {
+      setMessage("");
+      setContactMethod("email");
+      setError("");
+      setSuccess(false);
+    }
+  }, [isOpen]);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
     setLoading(true);
 
-    // Frontend-only validation
-    if (
-      !formData.name ||
-      !formData.email ||
-      !formData.subject ||
-      !formData.message
-    ) {
-      setError("Please fill in all fields");
+    // Validation
+    if (!message.trim()) {
+      setError("Please enter a message");
       setLoading(false);
       return;
     }
 
-    if (!formData.email.includes("@")) {
-      setError("Please enter a valid email address");
-      setLoading(false);
-      return;
-    }
+    // Get contact info based on selected method
+    const contactInfo =
+      contactMethod === "email" ? user.email : user.contact_phone || user.email; // Fallback to email if no phone
 
-    // Simulate sending message (no backend yet)
-    setTimeout(() => {
-      console.log("Message sent to tutor:", {
-        tutorId: tutor.post_id,
-        tutorName: `${tutor.name_first} ${tutor.name_last}`,
-        from: formData.email,
-        subject: formData.subject,
-        message: formData.message,
+    // Debug: log what we're sending
+    const requestData = {
+      requester_user_id: user.user_id,
+      tutor_id: tutor.tutor_id,
+      post_id: tutor.post_id,
+      course_code: tutor.course_code,
+      student_contact: contactInfo,
+      message: message.trim(),
+    };
+    console.log("Sending request:", requestData);
+    console.log("Tutor object:", tutor);
+
+    try {
+      const response = await fetch(`${API_URL}/api/requests`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify(requestData),
       });
-      setLoading(false);
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to send message");
+      }
+
       setSuccess(true);
 
-      // Reset form and close modal after showing success
+      // Close modal after showing success
       setTimeout(() => {
-        setFormData({
-          name: "",
-          email: "",
-          subject: "",
-          message: "",
-        });
-        setSuccess(false);
         onClose();
       }, 2000);
-    }, 1000);
+    } catch (err) {
+      setError(err.message || "Failed to send message. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
 
   const handleClose = () => {
     if (!loading) {
-      setFormData({
-        name: "",
-        email: "",
-        subject: "",
-        message: "",
-      });
+      setMessage("");
       setError("");
       setSuccess(false);
       onClose();
     }
   };
+
+  // Not logged in state
+  if (!isAuthenticated) {
+    return (
+      <Dialog open={isOpen} onOpenChange={handleClose}>
+        <DialogContent>
+          <DialogHeader>
+            <DialogTitle>Login Required</DialogTitle>
+            <DialogDescription>
+              You need to be logged in to contact a tutor.
+            </DialogDescription>
+          </DialogHeader>
+
+          <div className="py-6 text-center">
+            <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-muted">
+              <svg
+                className="h-6 w-6 text-muted-foreground"
+                fill="none"
+                stroke="currentColor"
+                viewBox="0 0 24 24"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                />
+              </svg>
+            </div>
+            <p className="text-sm text-muted-foreground mb-6">
+              Please log in or create an account to send a message to{" "}
+              {tutor.name_first} {tutor.name_last}.
+            </p>
+            <div className="flex gap-3 justify-center">
+              <Link href="/login">
+                <Button variant="outline">Log in</Button>
+              </Link>
+              <Link href="/signup">
+                <Button>Sign up</Button>
+              </Link>
+            </div>
+          </div>
+        </DialogContent>
+      </Dialog>
+    );
+  }
 
   return (
     <Dialog open={isOpen} onOpenChange={handleClose}>
@@ -125,7 +176,7 @@ export default function ContactModal({ isOpen, onClose, tutor }) {
             </div>
             <p className="text-lg font-medium text-foreground">Message Sent!</p>
             <p className="mt-2 text-sm text-muted-foreground">
-              Your message has been sent successfully.
+              {tutor.name_first} will see your message in their dashboard.
             </p>
           </div>
         ) : (
@@ -136,54 +187,54 @@ export default function ContactModal({ isOpen, onClose, tutor }) {
               </div>
             )}
 
-            <div className="space-y-2">
-              <label htmlFor="name" className="text-sm font-medium">
-                Your Name
-              </label>
-              <Input
-                id="name"
-                name="name"
-                type="text"
-                placeholder="John Doe"
-                value={formData.name}
-                onChange={handleChange}
-                disabled={loading}
-                required
-              />
+            {/* From info - auto-filled */}
+            <div className="p-3 bg-muted rounded-md">
+              <p className="text-sm">
+                <span className="text-muted-foreground">From:</span>{" "}
+                <span className="font-medium">
+                  {user.name_first} {user.name_last}
+                </span>
+              </p>
             </div>
 
+            {/* Contact Method Selection */}
             <div className="space-y-2">
-              <label htmlFor="email" className="text-sm font-medium">
-                Your Email
+              <label className="text-sm font-medium">
+                How should they contact you?
               </label>
-              <Input
-                id="email"
-                name="email"
-                type="email"
-                placeholder="your.email@sfsu.edu"
-                value={formData.email}
-                onChange={handleChange}
-                disabled={loading}
-                required
-              />
+              <div className="flex gap-4">
+                <label className="flex items-center gap-2 cursor-pointer">
+                  <input
+                    type="radio"
+                    name="contactMethod"
+                    value="email"
+                    checked={contactMethod === "email"}
+                    onChange={(e) => setContactMethod(e.target.value)}
+                    className="h-4 w-4"
+                    disabled={loading}
+                  />
+                  <span className="text-sm">Email ({user.email})</span>
+                </label>
+                {user.contact_phone && (
+                  <label className="flex items-center gap-2 cursor-pointer">
+                    <input
+                      type="radio"
+                      name="contactMethod"
+                      value="phone"
+                      checked={contactMethod === "phone"}
+                      onChange={(e) => setContactMethod(e.target.value)}
+                      className="h-4 w-4"
+                      disabled={loading}
+                    />
+                    <span className="text-sm">
+                      Phone ({user.contact_phone})
+                    </span>
+                  </label>
+                )}
+              </div>
             </div>
 
-            <div className="space-y-2">
-              <label htmlFor="subject" className="text-sm font-medium">
-                Subject
-              </label>
-              <Input
-                id="subject"
-                name="subject"
-                type="text"
-                placeholder={`Tutoring request for ${tutor.course_code}`}
-                value={formData.subject}
-                onChange={handleChange}
-                disabled={loading}
-                required
-              />
-            </div>
-
+            {/* Message */}
             <div className="space-y-2">
               <label htmlFor="message" className="text-sm font-medium">
                 Message
@@ -191,9 +242,9 @@ export default function ContactModal({ isOpen, onClose, tutor }) {
               <Textarea
                 id="message"
                 name="message"
-                placeholder="Hi! I'm interested in tutoring sessions for this course. What times are you available?"
-                value={formData.message}
-                onChange={handleChange}
+                placeholder="Hi! I'm interested in tutoring sessions for this course. When are you available?"
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
                 disabled={loading}
                 rows={5}
                 required

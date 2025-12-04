@@ -32,6 +32,7 @@ router.get("/", async (req, res) => {
       .where("tutor_post.is_live", true)
       .select(
         "tutor_post.post_id",
+        "tutor_post.tutor_id",
         "tutor_post.course_code",
         "tutor_post.gpa",
         "tutor_post.year",
