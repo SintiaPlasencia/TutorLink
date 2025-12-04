@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -11,6 +12,7 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { useAuth } from "@/context/AuthContext";
 
 export default function SignupPage() {
   const [formData, setFormData] = useState({
@@ -22,6 +24,8 @@ export default function SignupPage() {
   });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const { register } = useAuth();
+  const router = useRouter();
 
   const handleChange = (e) => {
     setFormData({
@@ -35,7 +39,7 @@ export default function SignupPage() {
     setError("");
     setLoading(true);
 
-    // Frontend-only validation
+    // Frontend validation
     if (
       !formData.firstName ||
       !formData.lastName ||
@@ -66,17 +70,20 @@ export default function SignupPage() {
       return;
     }
 
-    // Simulate signup (no backend yet)
-    setTimeout(() => {
-      console.log("Signup attempt:", {
-        firstName: formData.firstName,
-        lastName: formData.lastName,
-        email: formData.email,
-      });
+    try {
+      await register(
+        formData.email,
+        formData.password,
+        formData.firstName,
+        formData.lastName
+      );
+      // Redirect to dashboard on success
+      router.push("/dashboard");
+    } catch (err) {
+      setError(err.message || "Registration failed. Please try again.");
+    } finally {
       setLoading(false);
-      // TODO: Add actual registration logic when backend is ready
-      alert("Signup functionality will be connected to backend later");
-    }, 1000);
+    }
   };
 
   return (

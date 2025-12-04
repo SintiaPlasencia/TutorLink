@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import {
@@ -11,19 +12,22 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { useAuth } from "@/context/AuthContext";
 
 export default function LoginPage() {
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
+  const { login } = useAuth();
+  const router = useRouter();
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
     setLoading(true);
 
-    // Frontend-only validation
+    // Frontend validation
     if (!email || !password) {
       setError("Please fill in all fields");
       setLoading(false);
@@ -36,13 +40,15 @@ export default function LoginPage() {
       return;
     }
 
-    // Simulate login (no backend yet)
-    setTimeout(() => {
-      console.log("Login attempt:", { email });
+    try {
+      await login(email, password);
+      // Redirect to dashboard on success
+      router.push("/dashboard");
+    } catch (err) {
+      setError(err.message || "Login failed. Please try again.");
+    } finally {
       setLoading(false);
-      // TODO: Add actual authentication logic when backend is ready
-      alert("Login functionality will be connected to backend later");
-    }, 1000);
+    }
   };
 
   return (

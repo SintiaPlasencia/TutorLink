@@ -5,11 +5,13 @@ import Image from "next/image";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { Button } from "./ui/button";
 import SearchBar from "./SearchBar";
+import { useAuth } from "@/context/AuthContext";
 
 export default function Header() {
   const pathname = usePathname();
   const router = useRouter();
   const searchParams = useSearchParams();
+  const { user, logout, isAuthenticated, loading } = useAuth();
 
   const handleSearch = (query, category) => {
     const params = new URLSearchParams();
@@ -22,6 +24,10 @@ export default function Header() {
 
     const queryString = params.toString();
     router.push(`/home${queryString ? `?${queryString}` : ""}`);
+  };
+
+  const handleLogout = () => {
+    logout();
   };
 
   return (
@@ -62,16 +68,18 @@ export default function Header() {
               >
                 Find Tutors
               </Link>
-              <Link
-                href="/dashboard"
-                className={`text-sm font-medium transition-colors hover:text-foreground whitespace-nowrap ${
-                  pathname === "/dashboard"
-                    ? "text-foreground"
-                    : "text-muted-foreground"
-                }`}
-              >
-                Dashboard
-              </Link>
+              {isAuthenticated && (
+                <Link
+                  href="/dashboard"
+                  className={`text-sm font-medium transition-colors hover:text-foreground whitespace-nowrap ${
+                    pathname === "/dashboard"
+                      ? "text-foreground"
+                      : "text-muted-foreground"
+                  }`}
+                >
+                  Dashboard
+                </Link>
+              )}
               <Link
                 href="/about-team"
                 className={`text-sm font-medium transition-colors hover:text-foreground whitespace-nowrap ${
@@ -83,15 +91,49 @@ export default function Header() {
                 About Team
               </Link>
             </nav>
+
+            {/* Auth Buttons */}
             <div className="flex items-center gap-2">
-              <Link href="/login">
-                <Button variant="outline" size="sm" className="hidden sm:flex">
-                  Log in
-                </Button>
-              </Link>
-              <Link href="/signup">
-                <Button size="sm">Sign up</Button>
-              </Link>
+              {loading ? (
+                <div className="h-9 w-20 animate-pulse bg-muted rounded" />
+              ) : isAuthenticated ? (
+                <>
+                  <span className="hidden sm:inline text-sm text-muted-foreground">
+                    Hi, {user?.name_first}
+                  </span>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={handleLogout}
+                    className="hidden sm:flex"
+                  >
+                    Log out
+                  </Button>
+                  <Button
+                    variant="outline"
+                    size="sm"
+                    onClick={handleLogout}
+                    className="sm:hidden"
+                  >
+                    Log out
+                  </Button>
+                </>
+              ) : (
+                <>
+                  <Link href="/login">
+                    <Button
+                      variant="outline"
+                      size="sm"
+                      className="hidden sm:flex"
+                    >
+                      Log in
+                    </Button>
+                  </Link>
+                  <Link href="/signup">
+                    <Button size="sm">Sign up</Button>
+                  </Link>
+                </>
+              )}
             </div>
           </div>
         </div>
@@ -115,16 +157,18 @@ export default function Header() {
           >
             Find Tutors
           </Link>
-          <Link
-            href="/dashboard"
-            className={`text-sm font-medium transition-colors hover:text-foreground ${
-              pathname === "/dashboard"
-                ? "text-foreground"
-                : "text-muted-foreground"
-            }`}
-          >
-            Dashboard
-          </Link>
+          {isAuthenticated && (
+            <Link
+              href="/dashboard"
+              className={`text-sm font-medium transition-colors hover:text-foreground ${
+                pathname === "/dashboard"
+                  ? "text-foreground"
+                  : "text-muted-foreground"
+              }`}
+            >
+              Dashboard
+            </Link>
+          )}
           <Link
             href="/about-team"
             className={`text-sm font-medium transition-colors hover:text-foreground ${

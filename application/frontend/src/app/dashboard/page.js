@@ -1,7 +1,8 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import Link from "next/link";
+import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import {
   Card,
@@ -10,9 +11,18 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { useAuth } from "@/context/AuthContext";
 
 export default function DashboardPage() {
-  const [userName] = useState("John"); // Placeholder - will come from auth context later
+  const { user, isAuthenticated, loading } = useAuth();
+  const router = useRouter();
+
+  // Redirect to login if not authenticated
+  useEffect(() => {
+    if (!loading && !isAuthenticated) {
+      router.push("/login");
+    }
+  }, [loading, isAuthenticated, router]);
 
   // Mock data for incoming tutor requests - will come from backend later
   const [messages] = useState([
@@ -48,14 +58,29 @@ export default function DashboardPage() {
     },
   ]);
 
+  // Show loading state while checking auth
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-muted-foreground">Loading...</div>
+      </div>
+    );
+  }
+
+  // Don't render anything if not authenticated (will redirect)
+  if (!isAuthenticated) {
+    return null;
+  }
+
   return (
     <div className="min-h-screen bg-background">
       <main className="mx-auto max-w-6xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Welcome Section - Minimal */}
         <div className="mb-10">
           <h1 className="text-2xl font-semibold text-foreground">
-            Welcome back, {userName}
+            Welcome back, {user?.name_first || "User"}
           </h1>
+          <p className="text-sm text-muted-foreground mt-1">{user?.email}</p>
         </div>
 
         {/* Quick Actions - Minimal */}
