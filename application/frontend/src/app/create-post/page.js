@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { useRouter } from "next/navigation";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -19,42 +19,53 @@ import {
   CardHeader,
   CardTitle,
 } from "@/components/ui/card";
+import { useAuth } from "@/context/AuthContext";
+
+const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
 
 export default function CreateTutorPostPage() {
   const router = useRouter();
+  const { user, isAuthenticated, loading: authLoading } = useAuth();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
-  const [profilePhoto, setProfilePhoto] = useState(null);
-  const [photoPreview, setPhotoPreview] = useState(null);
+  const [success, setSuccess] = useState("");
+  const [courses, setCourses] = useState([]);
+  const [coursesLoading, setCoursesLoading] = useState(true);
+
   const [formData, setFormData] = useState({
-    displayName: "",
-    professionalTitle: "",
-    bio: "",
-    category: "",
-    courseName: "",
-    yearsOfExperience: "",
-    hourlyRate: "",
-    education: "",
+    course_code: "",
+    bio_intro: "",
+    availability_text: "",
+    hourly_rate: "",
+    gpa: "",
+    year: "",
+    major: "",
   });
 
-  // Sample categories - in real app, this would come from backend/DB
-  const categories = [
-    "CSC - Computer Science",
-    "MATH - Mathematics",
-    "PHYS - Physics",
-    "CHEM - Chemistry",
-    "BIOL - Biology",
-    "ECON - Economics",
-    "ENGR - Engineering",
-    "STAT - Statistics",
-    "ENGL - English",
-    "HIST - History",
-    "PSY - Psychology",
-    "BUS - Business",
-    "ART - Art",
-    "MUS - Music",
-    "KIN - Kinesiology",
-  ];
+  // Redirect to login if not authenticated
+  useEffect(() => {
+    if (!authLoading && !isAuthenticated) {
+      router.push("/login");
+    }
+  }, [authLoading, isAuthenticated, router]);
+
+  // Fetch courses on mount
+  useEffect(() => {
+    async function fetchCourses() {
+      try {
+        const response = await fetch(`${API_URL}/api/courses`);
+        if (response.ok) {
+          const data = await response.json();
+          setCourses(data);
+        }
+      } catch (err) {
+        console.error("Failed to fetch courses:", err);
+      } finally {
+        setCoursesLoading(false);
+      }
+    }
+    fetchCourses();
+  }, []);
 
   const handleChange = (e) => {
     setFormData({
@@ -63,117 +74,125 @@ export default function CreateTutorPostPage() {
     });
   };
 
-  const handleCategoryChange = (value) => {
+  const handleCourseChange = (value) => {
     setFormData({
       ...formData,
-      category: value,
+      course_code: value,
     });
   };
 
-  const handlePhotoChange = (e) => {
-    const file = e.target.files?.[0];
-    if (file) {
-      // Validate file type
-      if (!file.type.startsWith("image/")) {
-        setError("Please upload an image file");
-        return;
-      }
-
-      // Validate file size (max 5MB)
-      if (file.size > 5 * 1024 * 1024) {
-        setError("Image size should be less than 5MB");
-        return;
-      }
-
-      setProfilePhoto(file);
-
-      // Create preview URL
-      const reader = new FileReader();
-      reader.onloadend = () => {
-        setPhotoPreview(reader.result);
-      };
-      reader.readAsDataURL(file);
-      setError("");
-    }
+  const handleYearChange = (value) => {
+    setFormData({
+      ...formData,
+      year: value,
+    });
   };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
     setError("");
+    setSuccess("");
     setLoading(true);
 
-    // Frontend-only validation
-    if (!profilePhoto) {
-      setError("Please upload a profile photo");
+    // Frontend validation
+    if (!formData.course_code || !formData.bio_intro) {
+      setError("Please select a course and write a bio");
       setLoading(false);
       return;
     }
 
-    if (
-      !formData.displayName ||
-      !formData.professionalTitle ||
-      !formData.bio ||
-      !formData.category ||
-      !formData.courseName ||
-      !formData.yearsOfExperience ||
-      !formData.hourlyRate ||
-      !formData.education
-    ) {
-      setError("Please fill in all fields");
-      setLoading(false);
-      return;
-    }
-
-    // Validate hourly rate
-    const rate = parseFloat(formData.hourlyRate);
-    if (isNaN(rate) || rate <= 0) {
-      setError("Please enter a valid hourly rate");
-      setLoading(false);
-      return;
-    }
-
-    // Validate years of experience
-    const yoe = parseInt(formData.yearsOfExperience);
-    if (isNaN(yoe) || yoe < 0) {
-      setError("Please enter valid years of experience");
-      setLoading(false);
-      return;
-    }
-
-    // Validate bio length
-    if (formData.bio.length < 50) {
+    if (formData.bio_intro.length < 50) {
       setError("Bio should be at least 50 characters");
       setLoading(false);
       return;
     }
 
-    // Simulate post creation (no backend yet)
-    setTimeout(() => {
-      console.log("Tutor post created:", {
-        ...formData,
-        photoName: profilePhoto.name,
-        photoSize: profilePhoto.size,
+    // Validate hourly rate if provided
+    if (formData.hourly_rate) {
+      const rate = parseFloat(formData.hourly_rate);
+      if (isNaN(rate) || rate <= 0) {
+        setError("Please enter a valid hourly rate");
+        setLoading(false);
+        return;
+      }
+    }
+
+    // Validate GPA if provided
+    if (formData.gpa) {
+      const gpa = parseFloat(formData.gpa);
+      if (isNaN(gpa) || gpa < 0 || gpa > 4) {
+        setError("Please enter a valid GPA (0.00 - 4.00)");
+        setLoading(false);
+        return;
+      }
+    }
+
+    try {
+      const response = await fetch(`${API_URL}/api/tutor-posts`, {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json",
+        },
+        body: JSON.stringify({
+          tutor_id: user.user_id,
+          course_code: formData.course_code,
+          bio_intro: formData.bio_intro,
+          availability_text: formData.availability_text || null,
+          hourly_rate: formData.hourly_rate
+            ? parseFloat(formData.hourly_rate)
+            : null,
+          gpa: formData.gpa ? parseFloat(formData.gpa) : null,
+          year: formData.year || null,
+          major: formData.major || null,
+        }),
       });
-      setLoading(false);
-      // TODO: Add actual post creation logic when backend is ready
-      alert(
-        "Tutor post created successfully! (Frontend only - no backend connection yet)"
+
+      const data = await response.json();
+
+      if (!response.ok) {
+        throw new Error(data.error || "Failed to create tutor post");
+      }
+
+      setSuccess(
+        "Tutor post created successfully! It will be visible after admin approval."
       );
-      // Redirect to dashboard
-      router.push("/dashboard");
-    }, 1500);
+
+      // Redirect to dashboard after a short delay
+      setTimeout(() => {
+        router.push("/dashboard");
+      }, 2000);
+    } catch (err) {
+      setError(err.message || "Failed to create tutor post. Please try again.");
+    } finally {
+      setLoading(false);
+    }
   };
+
+  // Show loading state while checking auth
+  if (authLoading) {
+    return (
+      <div className="min-h-screen bg-background flex items-center justify-center">
+        <div className="text-muted-foreground">Loading...</div>
+      </div>
+    );
+  }
+
+  // Don't render if not authenticated (will redirect)
+  if (!isAuthenticated) {
+    return null;
+  }
 
   return (
     <main className="min-h-screen bg-background">
-      <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 lg:px-8">
+      <div className="mx-auto max-w-3xl px-4 py-8 sm:px-6 lg:px-8">
         {/* Header */}
         <div className="mb-8">
           <h1 className="mb-2 text-3xl font-bold tracking-tight text-foreground sm:text-4xl">
             Create Tutor Post
           </h1>
           <p className="text-muted-foreground">
-            Share your expertise and start offering tutoring services
+            Share your expertise and start offering tutoring services. Posts
+            require admin approval before becoming visible.
           </p>
         </div>
 
@@ -182,7 +201,8 @@ export default function CreateTutorPostPage() {
           <CardHeader>
             <CardTitle>Tutor Profile Information</CardTitle>
             <CardDescription>
-              Fill in your details to create your tutor profile
+              Fill in your details to create your tutor profile for a specific
+              course
             </CardDescription>
           </CardHeader>
           <CardContent>
@@ -193,226 +213,178 @@ export default function CreateTutorPostPage() {
                 </div>
               )}
 
-              {/* Profile Photo Upload */}
+              {success && (
+                <div className="rounded-md border border-green-200 bg-green-50 p-4 text-sm text-green-600">
+                  {success}
+                </div>
+              )}
+
+              {/* Course Selection */}
               <div className="space-y-2">
                 <label className="text-sm font-medium">
-                  Profile Photo <span className="text-red-500">*</span>
+                  Course <span className="text-red-500">*</span>
                 </label>
-                <div className="flex items-center gap-6">
-                  {/* Photo Preview */}
-                  <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full border-2 border-border bg-muted">
-                    {photoPreview ? (
-                      <img
-                        src={photoPreview}
-                        alt="Profile preview"
-                        className="h-full w-full object-cover"
-                      />
-                    ) : (
-                      <div className="flex h-full w-full items-center justify-center text-muted-foreground">
-                        <svg
-                          className="h-12 w-12"
-                          fill="none"
-                          stroke="currentColor"
-                          viewBox="0 0 24 24"
-                        >
-                          <path
-                            strokeLinecap="round"
-                            strokeLinejoin="round"
-                            strokeWidth={2}
-                            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
-                          />
-                        </svg>
-                      </div>
-                    )}
-                  </div>
-
-                  {/* Upload Button */}
-                  <div className="flex-1">
-                    <Input
-                      type="file"
-                      accept="image/*"
-                      onChange={handlePhotoChange}
-                      disabled={loading}
-                      className="cursor-pointer"
-                    />
-                    <p className="mt-1 text-xs text-muted-foreground">
-                      Upload a professional photo (max 5MB)
-                    </p>
-                  </div>
-                </div>
-              </div>
-
-              {/* Display Name */}
-              <div className="space-y-2">
-                <label htmlFor="displayName" className="text-sm font-medium">
-                  Display Name <span className="text-red-500">*</span>
-                </label>
-                <Input
-                  id="displayName"
-                  name="displayName"
-                  type="text"
-                  placeholder="John Doe"
-                  value={formData.displayName}
-                  onChange={handleChange}
-                  disabled={loading}
-                  required
-                />
-              </div>
-
-              {/* Professional Title */}
-              <div className="space-y-2">
-                <label
-                  htmlFor="professionalTitle"
-                  className="text-sm font-medium"
+                <Select
+                  value={formData.course_code}
+                  onValueChange={handleCourseChange}
+                  disabled={loading || coursesLoading}
                 >
-                  Professional Title <span className="text-red-500">*</span>
-                </label>
-                <Input
-                  id="professionalTitle"
-                  name="professionalTitle"
-                  type="text"
-                  placeholder="e.g., Computer Science Tutor, Math Expert"
-                  value={formData.professionalTitle}
-                  onChange={handleChange}
-                  disabled={loading}
-                  required
-                />
+                  <SelectTrigger className="w-full">
+                    <SelectValue
+                      placeholder={
+                        coursesLoading
+                          ? "Loading courses..."
+                          : "Select a course to tutor"
+                      }
+                    />
+                  </SelectTrigger>
+                  <SelectContent>
+                    {courses.map((course) => (
+                      <SelectItem
+                        key={course.course_code}
+                        value={course.course_code}
+                      >
+                        {course.course_code} - {course.course_name}
+                      </SelectItem>
+                    ))}
+                  </SelectContent>
+                </Select>
+                <p className="text-xs text-muted-foreground">
+                  Select the course you want to offer tutoring for
+                </p>
               </div>
 
               {/* Bio */}
               <div className="space-y-2">
-                <label htmlFor="bio" className="text-sm font-medium">
-                  Bio <span className="text-red-500">*</span>
+                <label htmlFor="bio_intro" className="text-sm font-medium">
+                  Bio / Introduction <span className="text-red-500">*</span>
                 </label>
                 <Textarea
-                  id="bio"
-                  name="bio"
-                  placeholder="Tell students about your teaching experience, approach, and what makes you a great tutor... (minimum 50 characters)"
-                  value={formData.bio}
+                  id="bio_intro"
+                  name="bio_intro"
+                  placeholder="Tell students about your experience with this course, your teaching style, and why you'd be a great tutor... (minimum 50 characters)"
+                  value={formData.bio_intro}
                   onChange={handleChange}
                   disabled={loading}
-                  rows={6}
+                  rows={5}
                   required
                 />
                 <p className="text-xs text-muted-foreground">
-                  {formData.bio.length} characters (minimum 50 required)
+                  {formData.bio_intro.length} characters (minimum 50 required)
                 </p>
               </div>
 
-              {/* Course Category and Name - Side by Side */}
-              <div className="grid gap-4 sm:grid-cols-2">
-                {/* Course Category Dropdown */}
-                <div className="space-y-2">
-                  <label htmlFor="category" className="text-sm font-medium">
-                    Course Category <span className="text-red-500">*</span>
-                  </label>
-                  <Select
-                    value={formData.category}
-                    onValueChange={handleCategoryChange}
-                    disabled={loading}
-                  >
-                    <SelectTrigger className="w-full">
-                      <SelectValue placeholder="Select category (e.g., CSC)" />
-                    </SelectTrigger>
-                    <SelectContent>
-                      {categories.map((category) => (
-                        <SelectItem key={category} value={category}>
-                          {category}
-                        </SelectItem>
-                      ))}
-                    </SelectContent>
-                  </Select>
-                  <p className="text-xs text-muted-foreground">
-                    Select from available course categories
-                  </p>
-                </div>
-
-                {/* Course Name/Number */}
-                <div className="space-y-2">
-                  <label htmlFor="courseName" className="text-sm font-medium">
-                    Course Name/Number <span className="text-red-500">*</span>
-                  </label>
-                  <Input
-                    id="courseName"
-                    name="courseName"
-                    type="text"
-                    placeholder="e.g., 648, 415, Introduction to..."
-                    value={formData.courseName}
-                    onChange={handleChange}
-                    disabled={loading}
-                    required
-                  />
-                  <p className="text-xs text-muted-foreground">
-                    Enter the specific course you teach
-                  </p>
-                </div>
+              {/* Availability */}
+              <div className="space-y-2">
+                <label
+                  htmlFor="availability_text"
+                  className="text-sm font-medium"
+                >
+                  Availability
+                </label>
+                <Textarea
+                  id="availability_text"
+                  name="availability_text"
+                  placeholder="e.g., Weekdays after 4pm, Weekends anytime"
+                  value={formData.availability_text}
+                  onChange={handleChange}
+                  disabled={loading}
+                  rows={2}
+                />
               </div>
 
-              {/* Years of Experience and Hourly Rate - Side by Side */}
+              {/* Hourly Rate and GPA - Side by Side */}
               <div className="grid gap-4 sm:grid-cols-2">
-                {/* Years of Experience */}
-                <div className="space-y-2">
-                  <label
-                    htmlFor="yearsOfExperience"
-                    className="text-sm font-medium"
-                  >
-                    Years of Experience <span className="text-red-500">*</span>
-                  </label>
-                  <Input
-                    id="yearsOfExperience"
-                    name="yearsOfExperience"
-                    type="number"
-                    min="0"
-                    step="1"
-                    placeholder="3"
-                    value={formData.yearsOfExperience}
-                    onChange={handleChange}
-                    disabled={loading}
-                    required
-                  />
-                </div>
-
                 {/* Hourly Rate */}
                 <div className="space-y-2">
-                  <label htmlFor="hourlyRate" className="text-sm font-medium">
-                    Hourly Rate (USD) <span className="text-red-500">*</span>
+                  <label htmlFor="hourly_rate" className="text-sm font-medium">
+                    Hourly Rate (USD)
                   </label>
                   <div className="relative">
                     <span className="absolute left-3 top-1/2 -translate-y-1/2 text-muted-foreground">
                       $
                     </span>
                     <Input
-                      id="hourlyRate"
-                      name="hourlyRate"
+                      id="hourly_rate"
+                      name="hourly_rate"
                       type="number"
                       min="0"
                       step="0.01"
                       placeholder="25.00"
-                      value={formData.hourlyRate}
+                      value={formData.hourly_rate}
                       onChange={handleChange}
                       disabled={loading}
                       className="pl-7"
-                      required
                     />
                   </div>
                 </div>
+
+                {/* GPA */}
+                <div className="space-y-2">
+                  <label htmlFor="gpa" className="text-sm font-medium">
+                    Your GPA in this course
+                  </label>
+                  <Input
+                    id="gpa"
+                    name="gpa"
+                    type="number"
+                    min="0"
+                    max="4"
+                    step="0.01"
+                    placeholder="3.85"
+                    value={formData.gpa}
+                    onChange={handleChange}
+                    disabled={loading}
+                  />
+                </div>
               </div>
 
-              {/* Education */}
-              <div className="space-y-2">
-                <label htmlFor="education" className="text-sm font-medium">
-                  Education <span className="text-red-500">*</span>
-                </label>
-                <Input
-                  id="education"
-                  name="education"
-                  type="text"
-                  placeholder="e.g., Bachelor's in Computer Science - SFSU"
-                  value={formData.education}
-                  onChange={handleChange}
-                  disabled={loading}
-                  required
-                />
+              {/* Year and Major - Side by Side */}
+              <div className="grid gap-4 sm:grid-cols-2">
+                {/* Year */}
+                <div className="space-y-2">
+                  <label className="text-sm font-medium">Academic Year</label>
+                  <Select
+                    value={formData.year}
+                    onValueChange={handleYearChange}
+                    disabled={loading}
+                  >
+                    <SelectTrigger className="w-full">
+                      <SelectValue placeholder="Select your year" />
+                    </SelectTrigger>
+                    <SelectContent>
+                      <SelectItem value="Freshman">Freshman</SelectItem>
+                      <SelectItem value="Sophomore">Sophomore</SelectItem>
+                      <SelectItem value="Junior">Junior</SelectItem>
+                      <SelectItem value="Senior">Senior</SelectItem>
+                      <SelectItem value="Graduate">Graduate Student</SelectItem>
+                      <SelectItem value="Alumni">Alumni</SelectItem>
+                    </SelectContent>
+                  </Select>
+                </div>
+
+                {/* Major */}
+                <div className="space-y-2">
+                  <label htmlFor="major" className="text-sm font-medium">
+                    Major
+                  </label>
+                  <Input
+                    id="major"
+                    name="major"
+                    type="text"
+                    placeholder="e.g., Computer Science"
+                    value={formData.major}
+                    onChange={handleChange}
+                    disabled={loading}
+                  />
+                </div>
+              </div>
+
+              {/* Info Box */}
+              <div className="rounded-md border border-amber-200 bg-amber-50 p-4 text-sm text-amber-800">
+                <strong>Note:</strong> Your tutor post will be reviewed by an
+                admin before it becomes visible to students. This typically
+                takes 1-2 business days.
               </div>
 
               {/* Form Actions */}

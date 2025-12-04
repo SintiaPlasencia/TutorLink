@@ -1,11 +1,11 @@
 /**
  * File: src/routes/tutorPosts.js
  * Team: CSC648-FA25-03-TEAM01
- * Purpose: API endpoint for listing tutor_post records with optional search
- *          by course code or tutor full name.
+ * Purpose: API endpoints for tutor posts (create, list, get user's posts)
  * Notes:
- *  - Only returns posts where is_live = true so students see approved tutors.
- *  - Used by the main search/landing page of the tutoring app.
+ *  - Public GET only returns posts where is_live = true (approved listings)
+ *  - POST creates new posts with is_live = false (pending approval)
+ *  - /my-posts returns all posts for the authenticated user
  */
 
 import { Router } from "express";
@@ -13,7 +13,13 @@ import db from "../db/knex.js";
 
 const router = Router();
 
-// GET /api/tutor-posts?course=CSC%20648&name=elena
+/**
+ * GET /api/tutor-posts
+ * Returns approved (is_live=true) tutor posts with optional search filters
+ * Query params:
+ *   - course: filter by course code (partial match)
+ *   - name: filter by tutor name (partial match on full name)
+ */
 router.get("/", async (req, res) => {
   const course = (req.query.course || "").trim();
   const name = (req.query.name || "").trim();
@@ -58,6 +64,137 @@ router.get("/", async (req, res) => {
     // Return structured error so frontend can debug & show a friendly message
     return res.status(500).json({
       error: "Failed to load tutor posts",
+      message: e.message,
+    });
+  }
+});
+
+/**
+ * GET /api/tutor-posts/my-posts
+ * Returns all posts for a specific user (including pending approval)
+ * Query params:
+ *   - user_id: the user ID to fetch posts for (required)
+ */
+router.get("/my-posts", async (req, res) => {
+  const userId = req.query.user_id;
+
+  if (!userId) {
+    return res.status(400).json({ error: "user_id is required" });
+  }
+
+  try {
+    const rows = await db("tutor_post as p")
+      .join("course as c", "c.course_code", "p.course_code")
+      .where("p.tutor_id", userId)
+      .select(
+        "p.post_id",
+        "p.course_code",
+        "c.course_name",
+        "c.department",
+        "p.bio_intro",
+        "p.availability_text",
+        "p.hourly_rate",
+        "p.gpa",
+        "p.year",
+        "p.major",
+        "p.is_live",
+        "p.created_at",
+        "p.updated_at"
+      )
+      .orderBy("p.created_at", "desc");
+
+    return res.json(rows);
+  } catch (e) {
+    return res.status(500).json({
+      error: "Failed to load your tutor posts",
+      message: e.message,
+    });
+  }
+});
+
+/**
+ * POST /api/tutor-posts
+ * Create a new tutor post (starts with is_live = false, pending approval)
+ * Body:
+ *   - tutor_id: user ID of the tutor (required)
+ *   - course_code: course code to tutor (required)
+ *   - bio_intro: introduction/bio text (required)
+ *   - availability_text: availability description
+ *   - hourly_rate: hourly rate in USD
+ *   - gpa: tutor's GPA
+ *   - year: academic year (e.g., "Senior")
+ *   - major: tutor's major
+ *   - profile_image_url: URL to profile image
+ */
+router.post("/", async (req, res) => {
+  const {
+    tutor_id,
+    course_code,
+    bio_intro,
+    availability_text,
+    hourly_rate,
+    gpa,
+    year,
+    major,
+    profile_image_url,
+  } = req.body || {};
+
+  // Validate required fields
+  if (!tutor_id || !course_code || !bio_intro) {
+    return res.status(400).json({
+      error:
+        "Missing required fields: tutor_id, course_code, and bio_intro are required",
+    });
+  }
+
+  try {
+    // Verify the user exists
+    const user = await db("user_account").where({ user_id: tutor_id }).first();
+    if (!user) {
+      return res.status(404).json({ error: "User not found" });
+    }
+
+    // Verify the course exists
+    const course = await db("course").where({ course_code }).first();
+    if (!course) {
+      return res.status(404).json({ error: "Course not found" });
+    }
+
+    // Check if user already has a post for this course
+    const existingPost = await db("tutor_post")
+      .where({ tutor_id, course_code })
+      .first();
+    if (existingPost) {
+      return res.status(409).json({
+        error: "You already have a tutor post for this course",
+      });
+    }
+
+    // Insert the new tutor post (is_live defaults to false)
+    const [post_id] = await db("tutor_post").insert({
+      tutor_id,
+      course_code,
+      bio_intro,
+      availability_text: availability_text || null,
+      hourly_rate: hourly_rate || null,
+      gpa: gpa || null,
+      year: year || null,
+      major: major || null,
+      profile_image_url: profile_image_url || null,
+      is_live: false, // Requires manual approval
+    });
+
+    return res.status(201).json({
+      post_id,
+      tutor_id,
+      course_code,
+      is_live: false,
+      message: "Tutor post created successfully. Pending approval.",
+    });
+  } catch (e) {
+    console.error("Create tutor post error:", e);
+    return res.status(500).json({
+      error: "Failed to create tutor post",
       message: e.message,
     });
   }
