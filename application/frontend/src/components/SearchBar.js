@@ -172,6 +172,7 @@ export default function SearchBar({
             }}
             className="border-0 focus-visible:ring-0 focus-visible:ring-offset-0 rounded-none h-full"
             autoComplete="off"
+            maxLength={40}
           />
         </div>
 

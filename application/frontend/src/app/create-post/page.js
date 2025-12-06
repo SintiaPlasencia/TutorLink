@@ -267,7 +267,7 @@ export default function CreateTutorPostPage() {
               {/* Profile Picture Upload */}
               <div className="space-y-2">
                 <label className="text-sm font-medium">Profile Picture</label>
-                <div className="flex items-center gap-6">
+                <div className="flex flex-col items-start gap-4">
                   {/* Preview */}
                   <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full bg-muted border-2 border-dashed border-border">
                     {profileImagePreview ? (
@@ -409,8 +409,8 @@ export default function CreateTutorPostPage() {
                 />
               </div>
 
-              {/* Hourly Rate and GPA - Side by Side */}
-              <div className="grid gap-4 sm:grid-cols-2">
+              {/* Hourly Rate and GPA */}
+              <div className="flex flex-col gap-4">
                 {/* Hourly Rate */}
                 <div className="space-y-2">
                   <label htmlFor="hourly_rate" className="text-sm font-medium">
@@ -455,8 +455,8 @@ export default function CreateTutorPostPage() {
                 </div>
               </div>
 
-              {/* Year and Major - Side by Side */}
-              <div className="grid gap-4 sm:grid-cols-2">
+              {/* Year and Major */}
+              <div className="flex flex-col gap-4">
                 {/* Year */}
                 <div className="space-y-2">
                   <label className="text-sm font-medium">Academic Year</label>
@@ -504,17 +504,17 @@ export default function CreateTutorPostPage() {
               </div>
 
               {/* Form Actions */}
-              <div className="flex gap-4 border-t pt-6">
+              <div className="flex flex-col gap-4 border-t pt-6">
                 <Button
                   type="button"
                   variant="outline"
-                  className="flex-1"
+                  className="w-full"
                   onClick={() => router.push("/dashboard")}
                   disabled={loading}
                 >
                   Cancel
                 </Button>
-                <Button type="submit" className="flex-1" disabled={loading}>
+                <Button type="submit" className="w-full" disabled={loading}>
                   {loading ? "Creating Post..." : "Create Tutor Post"}
                 </Button>
               </div>
