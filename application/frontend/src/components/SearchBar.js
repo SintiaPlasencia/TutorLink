@@ -141,7 +141,7 @@ export default function SearchBar({
   };
 
   return (
-    <form onSubmit={handleSubmit} className="w-full" ref={searchRef}>
+    <form onSubmit={handleSubmit} className="relative w-full" ref={searchRef}>
       {/* Amazon-style integrated search bar */}
       <div className="relative flex items-stretch rounded-lg overflow-hidden border border-border bg-background hover:border-primary transition-colors">
         {/* Category Dropdown - Left Side */}
@@ -176,8 +176,8 @@ export default function SearchBar({
         </div>
 
         {/* Search Button - Right Side */}
-        <Button 
-          type="submit" 
+        <Button
+          type="submit"
           className="rounded-none px-6 sm:px-8 border-0"
           size="default"
         >
