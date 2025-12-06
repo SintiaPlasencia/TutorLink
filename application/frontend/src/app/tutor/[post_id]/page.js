@@ -124,12 +124,13 @@ export default function TutorProfilePage() {
             <div className="flex flex-col sm:flex-row gap-6 items-start sm:items-center">
               {/* Profile Image */}
               <div className="relative h-32 w-32 shrink-0 overflow-hidden rounded-full bg-gray-300">
-                {tutorPost.profile_image_url ? (
+                {tutorPost.profile_image_data || tutorPost.profile_image_url ? (
                   <Image
-                    src={tutorPost.profile_image_url}
+                    src={tutorPost.profile_image_data || tutorPost.profile_image_url}
                     alt={`${tutorPost.name_first} ${tutorPost.name_last}`}
                     fill
                     className="object-cover"
+                    unoptimized={!!tutorPost.profile_image_data}
                   />
                 ) : (
                   <div className="flex h-full w-full items-center justify-center bg-muted text-2xl font-semibold text-muted-foreground">

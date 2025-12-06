@@ -41,6 +41,7 @@ router.get("/", async (req, res) => {
         "tutor_post.bio_intro",
         "tutor_post.hourly_rate",
         "tutor_post.profile_image_url",
+        "tutor_post.profile_image_data",
         "course.course_name",
         "course.department",
         "user_account.name_first",

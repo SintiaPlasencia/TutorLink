@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import Image from "next/image";
 import {
   Card,
   CardContent,
@@ -56,7 +57,22 @@ export function ItemGrid({ items }) {
           >
             <CardHeader>
               <div className="mb-4 flex items-start gap-3">
-                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full bg-gray-300"></div>
+                <div className="relative h-16 w-16 shrink-0 overflow-hidden rounded-full bg-muted">
+                  {item.profile_image_data ? (
+                    <Image
+                      src={item.profile_image_data}
+                      alt={`${item.name_first} ${item.name_last}`}
+                      fill
+                      className="object-cover"
+                      unoptimized
+                    />
+                  ) : (
+                    <div className="flex h-full w-full items-center justify-center text-lg font-semibold text-muted-foreground">
+                      {item.name_first?.[0]}
+                      {item.name_last?.[0]}
+                    </div>
+                  )}
+                </div>
                 <div className="flex-1">
                   <h3 className="font-semibold text-base">
                     {item.name_first} {item.name_last}

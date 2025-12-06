@@ -1,7 +1,8 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import { useRouter } from "next/navigation";
+import Image from "next/image";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
@@ -22,6 +23,7 @@ import {
 import { useAuth } from "@/context/AuthContext";
 
 const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
+const MAX_IMAGE_SIZE = 5 * 1024 * 1024; // 5MB
 
 export default function CreateTutorPostPage() {
   const router = useRouter();
@@ -31,6 +33,9 @@ export default function CreateTutorPostPage() {
   const [success, setSuccess] = useState("");
   const [courses, setCourses] = useState([]);
   const [coursesLoading, setCoursesLoading] = useState(true);
+  const [profileImage, setProfileImage] = useState(null);
+  const [profileImagePreview, setProfileImagePreview] = useState(null);
+  const fileInputRef = useRef(null);
 
   const [formData, setFormData] = useState({
     course_code: "",
@@ -86,6 +91,45 @@ export default function CreateTutorPostPage() {
       ...formData,
       year: value,
     });
+  };
+
+  const handleImageChange = (e) => {
+    const file = e.target.files?.[0];
+    if (!file) return;
+
+    // Validate file type
+    const validTypes = ["image/jpeg", "image/png", "image/gif", "image/webp"];
+    if (!validTypes.includes(file.type)) {
+      setError("Please upload a valid image file (JPEG, PNG, GIF, or WebP)");
+      return;
+    }
+
+    // Validate file size
+    if (file.size > MAX_IMAGE_SIZE) {
+      setError("Image size must be less than 5MB");
+      return;
+    }
+
+    setError("");
+
+    // Create preview URL
+    const previewUrl = URL.createObjectURL(file);
+    setProfileImagePreview(previewUrl);
+
+    // Convert to base64
+    const reader = new FileReader();
+    reader.onloadend = () => {
+      setProfileImage(reader.result);
+    };
+    reader.readAsDataURL(file);
+  };
+
+  const handleRemoveImage = () => {
+    setProfileImage(null);
+    setProfileImagePreview(null);
+    if (fileInputRef.current) {
+      fileInputRef.current.value = "";
+    }
   };
 
   const handleSubmit = async (e) => {
@@ -144,6 +188,7 @@ export default function CreateTutorPostPage() {
           gpa: formData.gpa ? parseFloat(formData.gpa) : null,
           year: formData.year || null,
           major: formData.major || null,
+          profile_image_data: profileImage || null,
         }),
       });
 
@@ -218,6 +263,77 @@ export default function CreateTutorPostPage() {
                   {success}
                 </div>
               )}
+
+              {/* Profile Picture Upload */}
+              <div className="space-y-2">
+                <label className="text-sm font-medium">Profile Picture</label>
+                <div className="flex items-center gap-6">
+                  {/* Preview */}
+                  <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full bg-muted border-2 border-dashed border-border">
+                    {profileImagePreview ? (
+                      <Image
+                        src={profileImagePreview}
+                        alt="Profile preview"
+                        fill
+                        className="object-cover"
+                      />
+                    ) : (
+                      <div className="flex h-full w-full items-center justify-center text-muted-foreground">
+                        <svg
+                          className="h-8 w-8"
+                          fill="none"
+                          stroke="currentColor"
+                          viewBox="0 0 24 24"
+                        >
+                          <path
+                            strokeLinecap="round"
+                            strokeLinejoin="round"
+                            strokeWidth={1.5}
+                            d="M16 7a4 4 0 11-8 0 4 4 0 018 0zM12 14a7 7 0 00-7 7h14a7 7 0 00-7-7z"
+                          />
+                        </svg>
+                      </div>
+                    )}
+                  </div>
+
+                  {/* Upload Controls */}
+                  <div className="flex flex-col gap-2">
+                    <input
+                      ref={fileInputRef}
+                      type="file"
+                      accept="image/jpeg,image/png,image/gif,image/webp"
+                      onChange={handleImageChange}
+                      className="hidden"
+                      id="profile-image-input"
+                      disabled={loading}
+                    />
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => fileInputRef.current?.click()}
+                      disabled={loading}
+                    >
+                      {profileImagePreview ? "Change Photo" : "Upload Photo"}
+                    </Button>
+                    {profileImagePreview && (
+                      <Button
+                        type="button"
+                        variant="ghost"
+                        size="sm"
+                        onClick={handleRemoveImage}
+                        disabled={loading}
+                        className="text-red-500 hover:text-red-600 hover:bg-red-50"
+                      >
+                        Remove
+                      </Button>
+                    )}
+                  </div>
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  Upload a professional photo (JPEG, PNG, GIF, or WebP, max 5MB)
+                </p>
+              </div>
 
               {/* Course Selection */}
               <div className="space-y-2">

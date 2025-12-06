@@ -52,6 +52,7 @@ router.get("/", async (req, res) => {
         "p.bio_intro",
         "p.availability_text",
         "p.hourly_rate",
+        "p.profile_image_data",
         "p.updated_at"
       )
       .orderBy([
@@ -136,6 +137,7 @@ router.get("/:post_id", async (req, res) => {
         "p.bio_intro",
         "p.hourly_rate",
         "p.profile_image_url",
+        "p.profile_image_data",
         "p.created_at",
         "p.updated_at",
         "c.course_name",
@@ -171,6 +173,7 @@ router.get("/:post_id", async (req, res) => {
  *   - year: academic year (e.g., "Senior")
  *   - major: tutor's major
  *   - profile_image_url: URL to profile image
+ *   - profile_image_data: base64-encoded profile picture (max 5MB)
  */
 router.post("/", async (req, res) => {
   const {
@@ -183,6 +186,7 @@ router.post("/", async (req, res) => {
     year,
     major,
     profile_image_url,
+    profile_image_data,
   } = req.body || {};
 
   // Validate required fields
@@ -191,6 +195,43 @@ router.post("/", async (req, res) => {
       error:
         "Missing required fields: tutor_id, course_code, and bio_intro are required",
     });
+  }
+
+  // Validate profile image if provided
+  if (profile_image_data) {
+    // Check if it's a valid base64 data URL
+    const validImageTypes = [
+      "image/jpeg",
+      "image/png",
+      "image/gif",
+      "image/webp",
+    ];
+    const dataUrlMatch = profile_image_data.match(/^data:(image\/\w+);base64,/);
+
+    if (!dataUrlMatch) {
+      return res.status(400).json({
+        error: "Invalid image format. Please upload a valid image file.",
+      });
+    }
+
+    const mimeType = dataUrlMatch[1];
+    if (!validImageTypes.includes(mimeType)) {
+      return res.status(400).json({
+        error: "Invalid image type. Supported formats: JPEG, PNG, GIF, WebP",
+      });
+    }
+
+    // Check image size (base64 is ~33% larger than original)
+    // 5MB limit = ~6.67MB base64
+    const base64Data = profile_image_data.split(",")[1] || "";
+    const sizeInBytes = (base64Data.length * 3) / 4;
+    const maxSize = 5 * 1024 * 1024; // 5MB
+
+    if (sizeInBytes > maxSize) {
+      return res.status(400).json({
+        error: "Image size exceeds 5MB limit. Please upload a smaller image.",
+      });
+    }
   }
 
   try {
@@ -227,6 +268,7 @@ router.post("/", async (req, res) => {
       year: year || null,
       major: major || null,
       profile_image_url: profile_image_url || null,
+      profile_image_data: profile_image_data || null,
       is_live: false, // Requires manual approval
     });
 

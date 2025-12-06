@@ -48,7 +48,8 @@ app.use(
 );
 
 // Enable JSON parsing for incoming requests
-app.use(express.json());
+// Increased limit to 10MB to support base64 profile image uploads
+app.use(express.json({ limit: "10mb" }));
 
 // ------------------------
 // Health Check Endpoint

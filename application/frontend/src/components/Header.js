@@ -120,11 +120,7 @@ export default function Header() {
                     <span className="text-sm text-muted-foreground">
                       Hi, {user?.name_first}
                     </span>
-                    <Button
-                      variant="outline"
-                      size="sm"
-                      onClick={handleLogout}
-                    >
+                    <Button variant="outline" size="sm" onClick={handleLogout}>
                       Log out
                     </Button>
                   </>
@@ -195,7 +191,9 @@ export default function Header() {
         {isAuthenticated && user && (
           <div className="px-4 py-3 border-b border-border bg-muted/30">
             <p className="text-sm text-muted-foreground">Welcome back,</p>
-            <p className="font-medium text-foreground">{user.name_first} {user.name_last}</p>
+            <p className="font-medium text-foreground">
+              {user.name_first} {user.name_last}
+            </p>
           </div>
         )}
 
@@ -222,11 +220,7 @@ export default function Header() {
           {loading ? (
             <div className="h-10 w-full animate-pulse bg-muted rounded" />
           ) : isAuthenticated ? (
-            <Button
-              variant="outline"
-              className="w-full"
-              onClick={handleLogout}
-            >
+            <Button variant="outline" className="w-full" onClick={handleLogout}>
               Log out
             </Button>
           ) : (
