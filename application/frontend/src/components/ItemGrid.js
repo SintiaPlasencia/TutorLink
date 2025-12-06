@@ -15,9 +15,15 @@ export function ItemGrid({ items }) {
   const [selectedTutor, setSelectedTutor] = useState(null);
   const [isModalOpen, setIsModalOpen] = useState(false);
 
-  const handleContactClick = (tutor) => {
+  const handleContactClick = (e, tutor) => {
+    e.stopPropagation(); // Prevent card click from firing
     setSelectedTutor(tutor);
     setIsModalOpen(true);
+  };
+
+  const handleCardClick = (postId) => {
+    // Open tutor profile in a new tab
+    window.open(`/tutor/${postId}`, "_blank");
   };
 
   const handleCloseModal = () => {
@@ -45,7 +51,8 @@ export function ItemGrid({ items }) {
         {items.map((item) => (
           <Card
             key={item.post_id}
-            className="transition-shadow hover:shadow-lg flex flex-col"
+            className="transition-shadow hover:shadow-lg flex flex-col cursor-pointer"
+            onClick={() => handleCardClick(item.post_id)}
           >
             <CardHeader>
               <div className="mb-4 flex items-start gap-3">
@@ -86,7 +93,7 @@ export function ItemGrid({ items }) {
               <div className="mt-4 pt-4 border-t border-border">
                 <Button
                   className="w-full"
-                  onClick={() => handleContactClick(item)}
+                  onClick={(e) => handleContactClick(e, item)}
                 >
                   Contact Me
                 </Button>

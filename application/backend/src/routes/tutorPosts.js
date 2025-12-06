@@ -113,6 +113,52 @@ router.get("/my-posts", async (req, res) => {
 });
 
 /**
+ * GET /api/tutor-posts/:post_id
+ * Returns a single tutor post by post_id (only if is_live = true)
+ */
+router.get("/:post_id", async (req, res) => {
+  const postId = req.params.post_id;
+
+  try {
+    const post = await db("tutor_post as p")
+      .join("user_account as u", "u.user_id", "p.tutor_id")
+      .join("course as c", "c.course_code", "p.course_code")
+      .where("p.post_id", postId)
+      .where("p.is_live", true) // Only return approved posts
+      .select(
+        "p.post_id",
+        "p.tutor_id",
+        "p.course_code",
+        "p.gpa",
+        "p.year",
+        "p.major",
+        "p.availability_text",
+        "p.bio_intro",
+        "p.hourly_rate",
+        "p.profile_image_url",
+        "p.created_at",
+        "p.updated_at",
+        "c.course_name",
+        "c.department",
+        "u.name_first",
+        "u.name_last"
+      )
+      .first();
+
+    if (!post) {
+      return res.status(404).json({ error: "Tutor post not found" });
+    }
+
+    return res.json(post);
+  } catch (e) {
+    return res.status(500).json({
+      error: "Failed to load tutor post",
+      message: e.message,
+    });
+  }
+});
+
+/**
  * POST /api/tutor-posts
  * Create a new tutor post (starts with is_live = false, pending approval)
  * Body:
