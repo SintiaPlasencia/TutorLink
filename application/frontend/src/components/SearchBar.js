@@ -11,8 +11,7 @@ import {
   SelectValue,
 } from "./ui/select";
 import { Button } from "./ui/button";
-
-const API_URL = "http://localhost:3001";
+import { API_URL } from "@/config/api";
 
 export default function SearchBar({
   onSearch,

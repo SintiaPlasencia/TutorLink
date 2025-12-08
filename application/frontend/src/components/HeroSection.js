@@ -5,6 +5,7 @@ import Link from "next/link";
 import Image from "next/image";
 import { Button } from "./ui/button";
 import { Star } from "lucide-react";
+import { API_URL } from "@/config/api";
 
 export default function HeroSection() {
   const [tutorCount, setTutorCount] = useState(0);
@@ -13,7 +14,7 @@ export default function HeroSection() {
     // Fetch tutor count
     const fetchTutorCount = async () => {
       try {
-        const response = await fetch("http://localhost:3001/api/vp-search");
+        const response = await fetch(`${API_URL}/api/vp-search`);
         if (response.ok) {
           const data = await response.json();
           setTutorCount(data.count || 0);

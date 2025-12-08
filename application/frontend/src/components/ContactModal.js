@@ -12,8 +12,7 @@ import {
   DialogDescription,
 } from "@/components/ui/dialog";
 import { useAuth } from "@/context/AuthContext";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
+import { API_URL } from "@/config/api";
 
 export default function ContactModal({ isOpen, onClose, tutor }) {
   const { user, isAuthenticated } = useAuth();

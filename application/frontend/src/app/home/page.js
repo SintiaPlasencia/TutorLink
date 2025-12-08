@@ -1,22 +1,28 @@
 "use client";
 
 import { useState, useEffect } from "react";
+import { useSearchParams } from "next/navigation";
 import SearchBar from "@/components/SearchBar";
 import { ItemGrid } from "@/components/ItemGrid";
-
-const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001";
+import { API_URL } from "@/config/api";
 
 export default function Home() {
-  const [searchQuery, setSearchQuery] = useState("");
-  const [selectedCategory, setSelectedCategory] = useState("all");
+  const searchParams = useSearchParams();
+  const urlQuery = searchParams.get("query") || "";
+  const urlCategory = searchParams.get("category") || "all";
+
+  const [searchQuery, setSearchQuery] = useState(urlQuery);
+  const [selectedCategory, setSelectedCategory] = useState(urlCategory);
   const [tutorPosts, setTutorPosts] = useState([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState(null);
 
-  // Fetch tutor posts on initial load and when search changes
+  // Fetch tutor posts when URL params change (from navbar search)
   useEffect(() => {
-    fetchTutorPosts(searchQuery, selectedCategory);
-  }, []); // Only on mount - search is handled separately
+    setSearchQuery(urlQuery);
+    setSelectedCategory(urlCategory);
+    fetchTutorPosts(urlQuery, urlCategory);
+  }, [urlQuery, urlCategory]);
 
   const fetchTutorPosts = async (query, category) => {
     setLoading(true);
