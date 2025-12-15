@@ -44,6 +44,21 @@ router.get("/departments", async (req, res) => {
 // GET /api/courses?query=CSC
 router.get("/", async (req, res) => {
   const q = (req.query.query || "").trim();
+
+  // Server-side validation: max 40 characters for search query
+  if (q.length > 40) {
+    return res.status(400).json({
+      error: "Search query must be 40 characters or less",
+    });
+  }
+
+  // Server-side validation: alphanumeric and spaces only
+  if (q && !/^[a-zA-Z0-9\s]*$/.test(q)) {
+    return res.status(400).json({
+      error: "Search query must contain only letters, numbers, and spaces",
+    });
+  }
+
   try {
     let query = db("course").select("*");
     if (q) {

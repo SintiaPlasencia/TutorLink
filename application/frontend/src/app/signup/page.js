@@ -21,6 +21,7 @@ export default function SignupPage() {
     email: "",
     password: "",
     confirmPassword: "",
+    acceptedTerms: false,
   });
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(false);
@@ -52,8 +53,14 @@ export default function SignupPage() {
       return;
     }
 
-    if (!formData.email.includes("@")) {
-      setError("Please enter a valid email address");
+    if (!formData.email.toLowerCase().endsWith("@sfsu.edu")) {
+      setError("Please use an @sfsu.edu email address");
+      setLoading(false);
+      return;
+    }
+
+    if (!formData.acceptedTerms) {
+      setError("You must accept the Terms of Service to continue");
       setLoading(false);
       return;
     }
@@ -189,9 +196,27 @@ export default function SignupPage() {
                 />
               </div>
 
-              <div className="text-xs text-muted-foreground">
-                By signing up, you agree to our Terms of Service and Privacy
-                Policy
+              <div className="flex items-start space-x-2">
+                <input
+                  type="checkbox"
+                  id="acceptTerms"
+                  name="acceptedTerms"
+                  checked={formData.acceptedTerms}
+                  onChange={(e) =>
+                    setFormData({
+                      ...formData,
+                      acceptedTerms: e.target.checked,
+                    })
+                  }
+                  disabled={loading}
+                  className="mt-1 h-4 w-4 rounded border-gray-300 text-primary focus:ring-primary"
+                />
+                <label
+                  htmlFor="acceptTerms"
+                  className="text-xs text-muted-foreground cursor-pointer"
+                >
+                  I agree to the Terms of Service and Privacy Policy
+                </label>
               </div>
 
               <Button type="submit" className="w-full" disabled={loading}>

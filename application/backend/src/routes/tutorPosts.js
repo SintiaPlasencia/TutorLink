@@ -24,6 +24,23 @@ router.get("/", async (req, res) => {
   const course = (req.query.course || "").trim();
   const name = (req.query.name || "").trim();
 
+  // Server-side validation: max 40 characters for search queries
+  if (course.length > 40 || name.length > 40) {
+    return res.status(400).json({
+      error: "Search query must be 40 characters or less",
+    });
+  }
+
+  // Server-side validation: alphanumeric and spaces only
+  if (
+    (course && !/^[a-zA-Z0-9\s]*$/.test(course)) ||
+    (name && !/^[a-zA-Z0-9\s]*$/.test(name))
+  ) {
+    return res.status(400).json({
+      error: "Search query must contain only letters, numbers, and spaces",
+    });
+  }
+
   try {
     const rows = await db("tutor_post as p")
       .join("user_account as u", "u.user_id", "p.tutor_id")

@@ -25,6 +25,22 @@ router.get("/", async (req, res) => {
     const category = (req.query.category || "").trim();
     const query = (req.query.query || "").trim();
 
+    // Server-side validation: max 40 characters for search query
+    if (query.length > 40) {
+      return res.status(400).json({
+        success: false,
+        error: "Search query must be 40 characters or less",
+      });
+    }
+
+    // Server-side validation: alphanumeric and spaces only
+    if (query && !/^[a-zA-Z0-9\s]*$/.test(query)) {
+      return res.status(400).json({
+        success: false,
+        error: "Search query must contain only letters, numbers, and spaces",
+      });
+    }
+
     // Base query: only live/approved tutor posts
     let dbQuery = db("tutor_post")
       .join("course", "tutor_post.course_code", "course.course_code")

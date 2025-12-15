@@ -31,6 +31,13 @@ router.post("/register", async (req, res) => {
     return res.status(400).json({ error: "Missing required fields." });
   }
 
+  // Validate @sfsu.edu email domain
+  if (!email.toLowerCase().endsWith("@sfsu.edu")) {
+    return res
+      .status(400)
+      .json({ error: "Registration requires an @sfsu.edu email address." });
+  }
+
   try {
     // Check if email already exists
     const existing = await db("user_account").where({ email }).first();
@@ -74,9 +81,7 @@ router.post("/login", async (req, res) => {
   const { email, password } = req.body || {};
 
   if (!email || !password) {
-    return res
-      .status(400)
-      .json({ error: "Email and password are required." });
+    return res.status(400).json({ error: "Email and password are required." });
   }
 
   try {
