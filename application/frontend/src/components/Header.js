@@ -67,16 +67,22 @@ export default function Header() {
               type="button"
               className="lg:hidden p-2 -ml-2 text-muted-foreground hover:text-foreground transition-colors"
               onClick={() => setMobileMenuOpen(true)}
-              aria-label="Open menu"
+              aria-label="Open navigation menu"
+              aria-expanded={mobileMenuOpen}
+              aria-controls="mobile-menu"
             >
-              <Menu className="h-6 w-6" />
+              <Menu className="h-6 w-6" aria-hidden="true" />
             </button>
 
             {/* Logo */}
-            <Link href="/" className="flex items-center gap-2 shrink-0">
+            <Link
+              href="/"
+              className="flex items-center gap-2 shrink-0"
+              aria-label="SFSU Tutoring - Go to home page"
+            >
               <Image
                 src="/tutorlink-logo.png"
-                alt="SFSU Tutoring"
+                alt="SFSU Tutoring logo"
                 width={150}
                 height={40}
                 priority
@@ -95,11 +101,15 @@ export default function Header() {
 
             {/* Navigation and Action Buttons */}
             <div className="flex items-center gap-3 sm:gap-6 shrink-0">
-              <nav className="hidden lg:flex lg:gap-6">
+              <nav
+                className="hidden lg:flex lg:gap-6"
+                aria-label="Main navigation"
+              >
                 {navLinks.map((link) => (
                   <Link
                     key={link.href}
                     href={link.href}
+                    aria-current={pathname === link.href ? "page" : undefined}
                     className={`text-sm font-medium transition-colors hover:text-foreground whitespace-nowrap ${
                       pathname === link.href
                         ? "text-foreground"
@@ -157,21 +167,31 @@ export default function Header() {
           mobileMenuOpen ? "opacity-100" : "opacity-0 pointer-events-none"
         }`}
         onClick={() => setMobileMenuOpen(false)}
-        aria-hidden="true"
+        aria-hidden={!mobileMenuOpen}
+        role="presentation"
       />
 
       {/* Mobile Side Menu Panel */}
       <div
+        id="mobile-menu"
+        role="dialog"
+        aria-modal="true"
+        aria-label="Navigation menu"
+        aria-hidden={!mobileMenuOpen}
         className={`fixed top-0 left-0 z-[70] h-full w-72 bg-background border-r border-border shadow-xl transform transition-transform duration-300 ease-out lg:hidden ${
           mobileMenuOpen ? "translate-x-0" : "-translate-x-full"
         }`}
       >
         {/* Menu Header */}
         <div className="flex items-center justify-between p-4 border-b border-border">
-          <Link href="/" onClick={() => setMobileMenuOpen(false)}>
+          <Link
+            href="/"
+            onClick={() => setMobileMenuOpen(false)}
+            aria-label="SFSU Tutoring - Go to home page"
+          >
             <Image
               src="/tutorlink-logo.png"
-              alt="SFSU Tutoring"
+              alt="SFSU Tutoring logo"
               width={120}
               height={32}
               className="h-7 w-auto"
@@ -181,9 +201,9 @@ export default function Header() {
             type="button"
             className="p-2 -mr-2 text-muted-foreground hover:text-foreground transition-colors"
             onClick={() => setMobileMenuOpen(false)}
-            aria-label="Close menu"
+            aria-label="Close navigation menu"
           >
-            <X className="h-6 w-6" />
+            <X className="h-6 w-6" aria-hidden="true" />
           </button>
         </div>
 
@@ -198,12 +218,16 @@ export default function Header() {
         )}
 
         {/* Navigation Links */}
-        <nav className="flex flex-col p-4 space-y-1">
+        <nav
+          className="flex flex-col p-4 space-y-1"
+          aria-label="Mobile navigation"
+        >
           {navLinks.map((link) => (
             <Link
               key={link.href}
               href={link.href}
               onClick={() => setMobileMenuOpen(false)}
+              aria-current={pathname === link.href ? "page" : undefined}
               className={`flex items-center px-3 py-3 rounded-lg text-base font-medium transition-colors ${
                 pathname === link.href
                   ? "bg-primary/10 text-primary"

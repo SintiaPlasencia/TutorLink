@@ -253,37 +253,61 @@ export default function CreateTutorPostPage() {
           <CardContent>
             <form onSubmit={handleSubmit} className="space-y-6">
               {error && (
-                <div className="rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-600">
+                <div
+                  className="rounded-md border border-red-200 bg-red-50 p-4 text-sm text-red-600"
+                  role="alert"
+                  aria-live="assertive"
+                >
                   {error}
                 </div>
               )}
 
               {success && (
-                <div className="rounded-md border border-green-200 bg-green-50 p-4 text-sm text-green-600">
+                <div
+                  className="rounded-md border border-green-200 bg-green-50 p-4 text-sm text-green-600"
+                  role="status"
+                  aria-live="polite"
+                >
                   {success}
                 </div>
               )}
 
               {/* Profile Picture Upload */}
               <div className="space-y-2">
-                <label className="text-sm font-medium">Profile Picture</label>
+                <label
+                  htmlFor="profile-image-input"
+                  className="text-sm font-medium"
+                >
+                  Profile Picture
+                </label>
                 <div className="flex flex-col items-start gap-4">
                   {/* Preview */}
-                  <div className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full bg-muted border-2 border-dashed border-border">
+                  <div
+                    className="relative h-24 w-24 shrink-0 overflow-hidden rounded-full bg-muted border-2 border-dashed border-border"
+                    aria-label={
+                      profileImagePreview
+                        ? "Profile image preview"
+                        : "No profile image uploaded"
+                    }
+                  >
                     {profileImagePreview ? (
                       <Image
                         src={profileImagePreview}
-                        alt="Profile preview"
+                        alt="Your profile picture preview"
                         fill
                         className="object-cover"
                       />
                     ) : (
-                      <div className="flex h-full w-full items-center justify-center text-muted-foreground">
+                      <div
+                        className="flex h-full w-full items-center justify-center text-muted-foreground"
+                        aria-hidden="true"
+                      >
                         <svg
                           className="h-8 w-8"
                           fill="none"
                           stroke="currentColor"
                           viewBox="0 0 24 24"
+                          aria-hidden="true"
                         >
                           <path
                             strokeLinecap="round"
@@ -303,9 +327,10 @@ export default function CreateTutorPostPage() {
                       type="file"
                       accept="image/jpeg,image/png,image/gif,image/webp"
                       onChange={handleImageChange}
-                      className="hidden"
+                      className="sr-only"
                       id="profile-image-input"
                       disabled={loading}
+                      aria-describedby="image-requirements"
                     />
                     <Button
                       type="button"
@@ -313,6 +338,11 @@ export default function CreateTutorPostPage() {
                       size="sm"
                       onClick={() => fileInputRef.current?.click()}
                       disabled={loading}
+                      aria-label={
+                        profileImagePreview
+                          ? "Change profile photo"
+                          : "Upload profile photo"
+                      }
                     >
                       {profileImagePreview ? "Change Photo" : "Upload Photo"}
                     </Button>
@@ -324,28 +354,41 @@ export default function CreateTutorPostPage() {
                         onClick={handleRemoveImage}
                         disabled={loading}
                         className="text-red-500 hover:text-red-600 hover:bg-red-50"
+                        aria-label="Remove profile photo"
                       >
                         Remove
                       </Button>
                     )}
                   </div>
                 </div>
-                <p className="text-xs text-muted-foreground">
+                <p
+                  id="image-requirements"
+                  className="text-xs text-muted-foreground"
+                >
                   Upload a professional photo (JPEG, PNG, GIF, or WebP, max 5MB)
                 </p>
               </div>
 
               {/* Course Selection */}
               <div className="space-y-2">
-                <label className="text-sm font-medium">
-                  Course <span className="text-red-500">*</span>
+                <label id="course-label" className="text-sm font-medium">
+                  Course{" "}
+                  <span className="text-red-500" aria-hidden="true">
+                    *
+                  </span>
+                  <span className="sr-only">(required)</span>
                 </label>
                 <Select
                   value={formData.course_code}
                   onValueChange={handleCourseChange}
                   disabled={loading || coursesLoading}
+                  aria-labelledby="course-label"
+                  required
                 >
-                  <SelectTrigger className="w-full">
+                  <SelectTrigger
+                    className="w-full"
+                    aria-label="Select a course to tutor"
+                  >
                     <SelectValue
                       placeholder={
                         coursesLoading
@@ -459,13 +502,19 @@ export default function CreateTutorPostPage() {
               <div className="flex flex-col gap-4">
                 {/* Year */}
                 <div className="space-y-2">
-                  <label className="text-sm font-medium">Academic Year</label>
+                  <label id="year-label" className="text-sm font-medium">
+                    Academic Year
+                  </label>
                   <Select
                     value={formData.year}
                     onValueChange={handleYearChange}
                     disabled={loading}
+                    aria-labelledby="year-label"
                   >
-                    <SelectTrigger className="w-full">
+                    <SelectTrigger
+                      className="w-full"
+                      aria-label="Select your academic year"
+                    >
                       <SelectValue placeholder="Select your year" />
                     </SelectTrigger>
                     <SelectContent>

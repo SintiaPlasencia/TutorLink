@@ -116,6 +116,7 @@ export default function ContactModal({ isOpen, onClose, tutor }) {
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
+                aria-hidden="true"
               >
                 <path
                   strokeLinecap="round"
@@ -157,13 +158,14 @@ export default function ContactModal({ isOpen, onClose, tutor }) {
         </DialogHeader>
 
         {success ? (
-          <div className="py-8 text-center">
+          <div className="py-8 text-center" role="status" aria-live="polite">
             <div className="mx-auto mb-4 flex h-12 w-12 items-center justify-center rounded-full bg-green-100">
               <svg
                 className="h-6 w-6 text-green-600"
                 fill="none"
                 stroke="currentColor"
                 viewBox="0 0 24 24"
+                aria-hidden="true"
               >
                 <path
                   strokeLinecap="round"
@@ -181,7 +183,11 @@ export default function ContactModal({ isOpen, onClose, tutor }) {
         ) : (
           <form onSubmit={handleSubmit} className="space-y-4">
             {error && (
-              <div className="p-3 text-sm text-red-500 bg-red-50 border border-red-200 rounded-md">
+              <div
+                className="p-3 text-sm text-red-500 bg-red-50 border border-red-200 rounded-md"
+                role="alert"
+                aria-live="assertive"
+              >
                 {error}
               </div>
             )}
@@ -197,11 +203,15 @@ export default function ContactModal({ isOpen, onClose, tutor }) {
             </div>
 
             {/* Contact Method Selection */}
-            <div className="space-y-2">
-              <label className="text-sm font-medium">
+            <fieldset className="space-y-2">
+              <legend className="text-sm font-medium">
                 How should they contact you?
-              </label>
-              <div className="flex gap-4">
+              </legend>
+              <div
+                className="flex gap-4"
+                role="radiogroup"
+                aria-label="Contact method preference"
+              >
                 <label className="flex items-center gap-2 cursor-pointer">
                   <input
                     type="radio"
@@ -211,6 +221,7 @@ export default function ContactModal({ isOpen, onClose, tutor }) {
                     onChange={(e) => setContactMethod(e.target.value)}
                     className="h-4 w-4"
                     disabled={loading}
+                    aria-label={`Contact via email: ${user.email}`}
                   />
                   <span className="text-sm">Email ({user.email})</span>
                 </label>
@@ -224,6 +235,7 @@ export default function ContactModal({ isOpen, onClose, tutor }) {
                       onChange={(e) => setContactMethod(e.target.value)}
                       className="h-4 w-4"
                       disabled={loading}
+                      aria-label={`Contact via phone: ${user.contact_phone}`}
                     />
                     <span className="text-sm">
                       Phone ({user.contact_phone})
@@ -231,12 +243,16 @@ export default function ContactModal({ isOpen, onClose, tutor }) {
                   </label>
                 )}
               </div>
-            </div>
+            </fieldset>
 
             {/* Message */}
             <div className="space-y-2">
               <label htmlFor="message" className="text-sm font-medium">
-                Message
+                Message{" "}
+                <span className="text-red-500" aria-hidden="true">
+                  *
+                </span>
+                <span className="sr-only">(required)</span>
               </label>
               <Textarea
                 id="message"
@@ -247,6 +263,7 @@ export default function ContactModal({ isOpen, onClose, tutor }) {
                 disabled={loading}
                 rows={5}
                 required
+                aria-required="true"
               />
             </div>
 
