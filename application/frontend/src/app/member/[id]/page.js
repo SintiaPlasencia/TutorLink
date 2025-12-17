@@ -4,17 +4,70 @@ import { useParams } from "next/navigation";
 import { notFound } from "next/navigation";
 import Image from "next/image";
 import Link from "next/link";
-import { teamMembers } from "../../../data/teamData";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 
 export default function MemberPage() {
   const params = useParams();
   const [imageError, setImageError] = useState(false);
+  const [member, setMember] = useState(null);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
 
-  const member = teamMembers.find((m) => m.id === parseInt(params.id));
+  useEffect(() => {
+    async function fetchMember() {
+      try {
+        const response = await fetch(`/api/team/${params.id}`);
+        const result = await response.json();
 
-  if (!member) {
-    notFound();
+        if (response.status === 404) {
+          notFound();
+        }
+
+        if (!response.ok || !result.success) {
+          throw new Error(result.error || "Failed to fetch team member");
+        }
+
+        setMember(result.data);
+      } catch (err) {
+        setError(err.message);
+        console.error("Error fetching team member:", err);
+      } finally {
+        setLoading(false);
+      }
+    }
+
+    fetchMember();
+  }, [params.id]);
+
+  if (loading) {
+    return (
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="text-center">
+          <div className="animate-spin rounded-full h-12 w-12 border-b-2 border-accent-blue mx-auto mb-4"></div>
+          <p className="body-text text-neutral-medium">
+            Loading member details...
+          </p>
+        </div>
+      </div>
+    );
+  }
+
+  if (error || !member) {
+    return (
+      <div className="min-h-screen bg-white flex items-center justify-center">
+        <div className="text-center">
+          <p className="body-text text-red-600">
+            Error: {error || "Member not found"}
+          </p>
+          <Link
+            href="/"
+            className="text-accent-blue hover:underline mt-4 inline-block"
+          >
+            Back to Team
+          </Link>
+        </div>
+      </div>
+    );
   }
 
   return (
